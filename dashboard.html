@@ -33,13 +33,49 @@
         .view-section { display: none; }
         .view-section.active-view { display: block; }
 
-        /* Quick Links */
+        /* ================= UPGRADED QUICK LINKS CSS ================= */
         .quick-links-container { background: white; padding: 15px 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: var(--card-shadow); border: 1px solid #e2e8f0; border-left: 4px solid #f59e0b; }
-        .quick-links-container h3 { margin: 0 0 12px 0; font-size: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
-        .quick-links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
-        .ql-btn { background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px; border-radius: 8px; text-align: center; text-decoration: none; color: #1e293b; font-size: 11.5px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 60px; transition: all 0.2s; }
-        .ql-btn:hover { background: var(--primary); color: white; transform: translateY(-3px); }
-        .ql-icon { font-size: 20px; margin-bottom: 4px; }
+        .ql-header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 14px; }
+        .ql-header-bar h3 { margin: 0; font-size: 15px; color: #0f172a; }
+        .ql-search-box { max-width: 240px; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 20px; font-size: 12px; background: #f8fafc; }
+        
+        .quick-links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+        .ql-btn { 
+            background: #ffffff; 
+            border: 1px solid #e2e8f0; 
+            border-left: 5px solid var(--primary);
+            padding: 10px 12px; 
+            border-radius: 10px; 
+            text-decoration: none; 
+            color: #0f172a; 
+            font-size: 13px; 
+            font-weight: 700; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px;
+            min-height: 48px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            transition: all 0.2s ease; 
+        }
+        .ql-btn:hover { 
+            background: #f8fafc; 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 12px rgba(37, 99, 235, 0.12);
+            border-color: #93c5fd;
+        }
+        .ql-icon-box {
+            width: 36px; height: 36px; min-width: 36px;
+            border-radius: 8px; background: #f1f5f9;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; overflow: hidden; border: 1px solid #e2e8f0;
+        }
+        .ql-icon-box img { width: 24px; height: 24px; object-fit: contain; }
+        .ql-title { line-height: 1.25; word-break: break-word; text-align: left; }
+
+        /* Emoji Picker Bar */
+        .emoji-picker-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        .emoji-chip { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 15px; transition: 0.15s; user-select: none; }
+        .emoji-chip:hover { background: #e0f2fe; border-color: #38bdf8; transform: scale(1.1); }
 
         /* Forms */
         .container { background: white; padding: 15px 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: var(--card-shadow); border: 1px solid #e2e8f0; }
@@ -156,7 +192,7 @@
                     </div>
                 </div>
 
-                <!-- INTERNAL TRANSFER ROW (Added Mahapower) -->
+                <!-- INTERNAL TRANSFER ROW -->
                 <div class="form-row" id="transferRow" style="display:none; background:#f3e8ff; padding:10px; border-radius:6px; border:1px dashed #a855f7;">
                     <div class="form-group" style="max-width: 250px;">
                         <label style="color:#7e22ce;">कुठून पैसे काढले? (From) *</label>
@@ -202,7 +238,7 @@
                     </div>
                 </div>
 
-                <!-- ADJUSTMENT ROW (Added Mahapower) -->
+                <!-- ADJUSTMENT ROW -->
                 <div class="form-row" id="adjustmentRow" style="display:none; background:#e0f2fe; padding:10px; border-radius:6px; border:1px dashed #0ea5e9;">
                     <div class="form-group" style="max-width: 250px;">
                         <label style="color:#0369a1;">कोणते खाते? *</label>
@@ -289,9 +325,12 @@
                 <button class="save-btn" id="saveEntryBtn" onclick="saveEntry()">Save Transaction Entry</button>
             </div>
 
-            <!-- Quick Links Container -->
+            <!-- ================= UPGRADED QUICK LINKS CONTAINER ================= -->
             <div class="quick-links-container no-print">
-                <h3 style="margin-top:0;">🌐 महत्त्वाच्या शासकीय व सर्व्हिस लिंक्स</h3>
+                <div class="ql-header-bar">
+                    <h3>🌐 महत्त्वाच्या शासकीय व सर्व्हिस लिंक्स</h3>
+                    <input type="text" id="qlSearchInput" class="ql-search-box" placeholder="🔍 लिंक झटपट शोधा..." oninput="filterQuickLinks()">
+                </div>
                 <div class="quick-links-grid" id="dashboardQuickLinks"></div>
             </div>
         </div>
@@ -357,7 +396,6 @@
                                 <span style="display: block; font-size: 11px; color: #64748b; font-weight: bold; margin-bottom: 4px;">Paynearby</span>
                                 <strong id="monBalPaynearby" style="font-size: 14px; color: #ec4899;">₹ 0</strong>
                             </div>
-                            <!-- Added Mahapower Wallet Box -->
                             <div style="background: white; padding: 10px; border-radius: 6px; border: 1px solid #bfdbfe; text-align: center;">
                                 <span style="display: block; font-size: 11px; color: #64748b; font-weight: bold; margin-bottom: 4px;">Mahapower</span>
                                 <strong id="monBalMahapower" style="font-size: 14px; color: #0ea5e9;">₹ 0</strong>
@@ -367,9 +405,7 @@
 
                     <div style="flex: 1.5; min-width: 300px;">
                         <h4 style="margin: 0 0 10px 0; color: #1e40af;">🏦 बँका (Banks)</h4>
-                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px;" id="monBankBalancesGrid">
-                            <!-- Banks will be loaded here dynamically -->
-                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px;" id="monBankBalancesGrid"></div>
                     </div>
                 </div>
                 
@@ -525,14 +561,31 @@
             </div>
         </div>
 
-        <!-- ================= VIEW 5: MANAGE LINKS ================= -->
+        <!-- ================= VIEW 5: MANAGE LINKS (UPGRADED WITH ONE-CLICK PICKER) ================= -->
         <div id="viewLinks" class="view-section">
             <div class="container no-print" style="border-left: 4px solid #8b5cf6;">
                 <h3 style="color: #8b5cf6;">🔗 नवीन वेबसाईट लिंक ॲड करा</h3>
                 <div class="form-row">
-                    <div class="form-group"><label>लिंकचे नाव *</label><input type="text" id="qlName" placeholder="नाव"></div>
-                    <div class="form-group"><label>URL *</label><input type="text" id="qlUrl" placeholder="https://..."></div>
-                    <div class="form-group"><label>इमोजी</label><input type="text" id="qlIcon" placeholder="🌐"></div>
+                    <div class="form-group"><label>लिंकचे नाव *</label><input type="text" id="qlName" placeholder="उदा. महाऑनलाईन / पॅन कार्ड"></div>
+                    <div class="form-group"><label>URL (वेबसाईट पत्ता) *</label><input type="text" id="qlUrl" placeholder="https://..."></div>
+                    <div class="form-group">
+                        <label>आयकॉन (रिकामा सोडल्यास वेबसाईटचा ओरिजिनल लोगो दिसेल)</label>
+                        <input type="text" id="qlIcon" placeholder="आपोआप लोगो येण्यासाठी रिकामे ठेवा किंवा खालील निवडा">
+                        <div class="emoji-picker-bar">
+                            <span class="emoji-chip" onclick="selectEmoji('')" title="Auto Website Logo" style="font-size:11px; font-weight:bold; color:#2563eb;">🌐 Auto Logo</span>
+                            <span class="emoji-chip" onclick="selectEmoji('🏛️')">🏛️</span>
+                            <span class="emoji-chip" onclick="selectEmoji('🪪')">🪪</span>
+                            <span class="emoji-chip" onclick="selectEmoji('💳')">💳</span>
+                            <span class="emoji-chip" onclick="selectEmoji('🏦')">🏦</span>
+                            <span class="emoji-chip" onclick="selectEmoji('📄')">📄</span>
+                            <span class="emoji-chip" onclick="selectEmoji('⚡')">⚡</span>
+                            <span class="emoji-chip" onclick="selectEmoji('🌾')">🌾</span>
+                            <span class="emoji-chip" onclick="selectEmoji('🏥')">🏥</span>
+                            <span class="emoji-chip" onclick="selectEmoji('🎓')">🎓</span>
+                            <span class="emoji-chip" onclick="selectEmoji('🚌')">🚌</span>
+                            <span class="emoji-chip" onclick="selectEmoji('🖨️')">🖨️</span>
+                        </div>
+                    </div>
                 </div>
                 <button class="save-btn" id="saveQuickLinkBtn" style="background:#8b5cf6;" onclick="saveQuickLink()">💾 लिंक सेव्ह करा</button>
                 
@@ -568,9 +621,11 @@
         const firebaseConfig = { apiKey: "AIzaSyCKGCAEv8_YiBt1oZzZVz4zMbNL5yiVA1U", authDomain: "pusdekar-services.firebaseapp.com", projectId: "pusdekar-services", storageBucket: "pusdekar-services.firebasestorage.app" };
         firebase.initializeApp(firebaseConfig); const db = firebase.firestore(); 
 
-        let allTransactions = []; let allCustomers = []; let allBankDeps = [];
+        let allTransactions = []; let allCustomers = []; let allBankDeps = []; let allQuickLinks = [];
         let editLinkId = null, editEntryId = null;
         let isSavingGeneral = false, isSavingDep = false, isSavingCust = false, isSavingLink = false;
+
+        const qlBorderColors = ['#2563eb', '#059669', '#d97706', '#8b5cf6', '#ec4899', '#0ea5e9', '#dc2626', '#4f46e5'];
 
         window.onload = function() { 
             const today = new Date();
@@ -609,6 +664,10 @@
         function saveWaSettings() {
             localStorage.setItem("wa_promo_msg", document.getElementById('promoMessage').value);
             alert("WhatsApp मेसेज सेव्ह झाला!");
+        }
+
+        function selectEmoji(emo) {
+            document.getElementById('qlIcon').value = emo;
         }
 
         function checkCAuditRule() { 
@@ -746,11 +805,28 @@
             }, err => console.log(err));
         }
 
+        // ================= UPGRADED QUICK LINKS FUNCTIONS =================
+        function getLinkIconHtml(url, customIcon) {
+            if (customIcon && customIcon.trim() !== "" && customIcon.trim() !== "🌐") {
+                return `<span>${customIcon}</span>`;
+            }
+            try {
+                let validUrl = url.startsWith('http') ? url : 'https://' + url;
+                let domain = new URL(validUrl).hostname;
+                return `<img src="https://www.google.com/s2/favicons?sz=64&domain=${domain}" onerror="this.outerHTML='🌐'">`;
+            } catch(e) {
+                return `<span>🌐</span>`;
+            }
+        }
+
         function saveQuickLink() {
             if(isSavingLink) return;
             const btn = document.getElementById('saveQuickLinkBtn'); 
-            const name = document.getElementById('qlName').value; const url = document.getElementById('qlUrl').value; const icon = document.getElementById('qlIcon').value || "🌐";
+            const name = document.getElementById('qlName').value.trim(); 
+            let url = document.getElementById('qlUrl').value.trim(); 
+            const icon = document.getElementById('qlIcon').value.trim();
             if(!name || !url) return alert("नाव आणि URL भरा!"); 
+            if(!url.startsWith('http://') && !url.startsWith('https://')) url = 'https://' + url;
             
             isSavingLink = true; btn.disabled = true; btn.innerText = "Saving...";
             if(editLinkId) { 
@@ -764,17 +840,50 @@
             }
         }
         
-        function editLink(id) { db.collection("quicklinks").doc(id).get().then(doc => { if(doc.exists) { let data = doc.data(); document.getElementById('qlName').value = data.name; document.getElementById('qlUrl').value = data.url; document.getElementById('qlIcon').value = data.icon; editLinkId = id; document.getElementById('saveQuickLinkBtn').innerText = "🔄 लिंक अपडेट करा"; window.scrollTo(0, document.body.scrollHeight); } }); }
+        function editLink(id) { db.collection("quicklinks").doc(id).get().then(doc => { if(doc.exists) { let data = doc.data(); document.getElementById('qlName').value = data.name; document.getElementById('qlUrl').value = data.url; document.getElementById('qlIcon').value = data.icon || ""; editLinkId = id; document.getElementById('saveQuickLinkBtn').innerText = "🔄 लिंक अपडेट करा"; window.scrollTo(0, 0); } }); }
         
         function loadQuickLinks() {
             db.collection("quicklinks").onSnapshot((snapshot) => {
-                const dg = document.getElementById('dashboardQuickLinks'); const tb = document.getElementById('linksTableBody'); dg.innerHTML = ""; tb.innerHTML = "";
-                snapshot.forEach(doc => {
-                    let data = doc.data();
-                    dg.innerHTML += `<a href="${data.url}" target="_blank" class="ql-btn"><span class="ql-icon">${data.icon}</span>${data.name}</a>`;
-                    tb.innerHTML += `<tr><td style="font-size:18px; text-align:center;">${data.icon}</td><td><b>${data.name}</b></td><td><a href="${data.url}" target="_blank">${data.url}</a></td><td class="no-print"><button class="edit-btn" onclick="editLink('${doc.id}')">✏️ Edit</button> <button class="delete-btn" onclick="if(confirm('ही लिंक डिलीट करायची का?')) db.collection('quicklinks').doc('${doc.id}').delete()">❌</button></td></tr>`;
-                });
+                allQuickLinks = [];
+                snapshot.forEach(doc => { allQuickLinks.push({ id: doc.id, ...doc.data() }); });
+                renderQuickLinks(allQuickLinks);
             }, err => console.log(err));
+        }
+
+        function renderQuickLinks(linksArray) {
+            const dg = document.getElementById('dashboardQuickLinks'); 
+            const tb = document.getElementById('linksTableBody'); 
+            dg.innerHTML = ""; 
+            if(tb) tb.innerHTML = "";
+
+            linksArray.forEach((data, idx) => {
+                let color = qlBorderColors[idx % qlBorderColors.length];
+                let iconHtml = getLinkIconHtml(data.url, data.icon);
+                
+                dg.innerHTML += `
+                    <a href="${data.url}" target="_blank" class="ql-btn" style="border-left-color: ${color};">
+                        <div class="ql-icon-box">${iconHtml}</div>
+                        <span class="ql-title">${data.name}</span>
+                    </a>`;
+                
+                if(tb) {
+                    tb.innerHTML += `<tr>
+                        <td><div class="ql-icon-box" style="margin:auto;">${iconHtml}</div></td>
+                        <td><b>${data.name}</b></td>
+                        <td><a href="${data.url}" target="_blank">${data.url}</a></td>
+                        <td class="no-print">
+                            <button class="edit-btn" onclick="editLink('${data.id}')">✏️ Edit</button> 
+                            <button class="delete-btn" onclick="if(confirm('ही लिंक डिलीट करायची का?')) db.collection('quicklinks').doc('${data.id}').delete()">❌</button>
+                        </td>
+                    </tr>`;
+                }
+            });
+        }
+
+        function filterQuickLinks() {
+            const q = document.getElementById('qlSearchInput').value.toLowerCase().trim();
+            const filtered = allQuickLinks.filter(l => l.name.toLowerCase().includes(q) || l.url.toLowerCase().includes(q));
+            renderQuickLinks(filtered);
         }
 
         function sendWhatsApp(mobile, details, service, amount) {
@@ -858,7 +967,6 @@
                 finalExpenseSource = expenseSource;
             }
             else {
-                // Money Transfer, UPI Cash Given, Self Deposit/Withdrawal, Other Services
                 finalBankSource = upiBankVal;
             }
 
@@ -937,7 +1045,6 @@
                 let mobile = d.mobile || "-";
                 let details = d.details || "Unknown";
                 
-                // Other Services entire amount is considered as income.
                 let incomeToAdd = comm;
                 if(svc === "Other Services") incomeToAdd = amt + comm; 
 
@@ -945,7 +1052,6 @@
                 if(d.timestamp) {
                     let dt = d.timestamp.toDate();
                     
-                    // Add to Date-wise mapping (Income Only)
                     let dateStr = dt.toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'});
                     if(!dailyIncMap[dateStr]) dailyIncMap[dateStr] = { dateObj: dt, income: 0 };
                     dailyIncMap[dateStr].income += incomeToAdd;
@@ -954,26 +1060,22 @@
                     if(dt.getMonth() === currM && dt.getFullYear() === currY) isThisMonth = true;
                 }
 
-                // Add to general income
                 if(isToday) tInc += incomeToAdd;
                 if(isThisMonth) mInc += incomeToAdd;
                 totalInc += incomeToAdd;
 
-                // Shop Expense Tracking
                 if(svc === "Shop Expense") {
                     if(isToday) tExp += amt;
                     if(isThisMonth) mExp += amt;
                     totalExp += amt;
                 }
 
-                // Service Stats
                 if(svc !== "Internal Transfer" && d.category !== "Adjustment") {
                     if(!svcMap[svc]) svcMap[svc] = { count: 0, totalAmt: 0 };
                     svcMap[svc].count += 1;
                     svcMap[svc].totalAmt += amt;
                 }
 
-                // Customer Stats
                 if(mobile !== "-" && svc !== "Internal Transfer" && d.category !== "Adjustment") {
                     if(!custMap[mobile]) custMap[mobile] = { name: details, count: 0, totalAmt: 0 };
                     custMap[mobile].count += 1;
@@ -989,9 +1091,8 @@
             let elMonthExp = document.getElementById('monMonthExp'); if(elMonthExp) elMonthExp.innerText = "₹ " + mExp;
             let elTotalExp = document.getElementById('monTotalExp'); if(elTotalExp) elTotalExp.innerText = "₹ " + totalExp;
 
-            // Render Daily Income Table
             let dailyArr = Object.keys(dailyIncMap).map(k => ({ dateStr: k, ...dailyIncMap[k] }));
-            dailyArr.sort((a,b) => b.dateObj - a.dateObj); // Sort Latest First
+            dailyArr.sort((a,b) => b.dateObj - a.dateObj);
 
             let dBody = document.getElementById('monDailyIncBody'); 
             if(dBody) {
@@ -1038,7 +1139,6 @@
                 let eSrc = d.expenseSource || "-"; 
                 let svc = d.service || "-";
 
-                // Add Adjustments
                 if (d.category === "Adjustment") {
                     let impact = (eSrc === "Add") ? amt : -amt;
                     if(bSrc === "Cash") cBal += impact;
@@ -1049,7 +1149,6 @@
                     else if(bSrc === "Mahapower") mpBal += impact;
                     else if(bBal[bSrc] !== undefined) bBal[bSrc] += impact;
                 } 
-                // Add Internal Transfers
                 else if (svc === "Internal Transfer") {
                     if(bSrc === "Cash") cBal -= amt; 
                     else if(bSrc === "Fino1") f1Bal -= amt; 
@@ -1067,7 +1166,6 @@
                     else if(eSrc === "Mahapower") mpBal += amt; 
                     else if(bBal[eSrc] !== undefined) bBal[eSrc] += amt;
                 }
-                // General Transactions
                 else {
                     if (svc.includes("Cash Deposit") || svc === "Money Transfer" || svc === "Self Bank Withdrawal" || (svc === "Other Services" && bSrc === "Cash")) cBal += amt;
                     else if (svc.includes("Payment Bank") || svc.includes("Payworld Services") || svc.includes("Paynearby Services") || svc === "UPI Cash Given" || svc === "Self Bank Deposit" || (svc === "Shop Expense" && eSrc === "Cash")) cBal -= amt;
@@ -1092,7 +1190,6 @@
                     }
                 }
                 
-                // Add commission to Cash by default
                 if(comm > 0) cBal += comm;
             });
 
@@ -1116,7 +1213,6 @@
             let overall = cBal + f1Bal + f2Bal + pwBal + pnBal + mpBal + totalBankBal;
             let overallEl = document.getElementById('monTotalOverallBalance');
             if(overallEl) overallEl.innerText = "₹ " + overall;
-            // -------------------------------------------------------------
         }
 
         function filterData() {
@@ -1128,7 +1224,6 @@
                 
                 let match = true;
                 
-                // --- WALLET WISE FILTER LOGIC ---
                 if(sel !== "All") {
                     let bSrc = item.bankSource || "-"; let eSrc = item.expenseSource || "-"; let svc = item.service || "-";
                     
@@ -1146,12 +1241,11 @@
                         if (svc.includes("Payment Bank") || (svc.includes("Services") && svc !== "Other Services")) match = svc.includes(sel) || svc.includes(sel.replace('Fino1','Fino Dipak').replace('Fino2','Fino Pallavi'));
                         else if (svc.includes("Cash Deposit") || (svc === "Shop Expense" && eSrc === sel) || (svc === "Other Services" && bSrc === sel)) match = true;
                         else match = false;
-                    } else { // Banks
+                    } else {
                         match = (bSrc === sel || eSrc === sel);
                     }
                 }
                 
-                // --- SEARCH BAR LOGIC ---
                 if(match && searchQ) {
                     let amtStr = (item.amount || 0).toString(); let detStr = (item.details || "").toLowerCase(); let svcStr = (item.service || "").toLowerCase();
                     if (!amtStr.includes(searchQ) && !detStr.includes(searchQ) && !svcStr.includes(searchQ)) match = false;
@@ -1160,7 +1254,6 @@
                 return match;
             });
             
-            // --- DATE LOGIC ---
             if(f && t) { const fromDate = new Date(f); fromDate.setHours(0,0,0,0); const toDate = new Date(t); toDate.setHours(23,59,59,999); filtered = filtered.filter(item => { if(!item.timestamp) return false; const d = item.timestamp.toDate(); return d >= fromDate && d <= toDate; }); }
             renderStatementTable(filtered);
         }
@@ -1180,9 +1273,8 @@
                 let bSrc = data.bankSource || "-"; let eSrc = data.expenseSource || "-"; let svc = data.service || "-";
                 let svcDisp = svc; let amtDisp = `₹ ${data.amount}`;
                 
-                let hideWa = false; // Hide WhatsApp button for transfers/adjustments
+                let hideWa = false;
 
-                // Base UI based on service
                 if(data.category === "Adjustment") {
                     svcDisp = `<span style="color:#0ea5e9; font-weight:bold;">Wallet Adjustment</span><br><small>(${bSrc})</small>`;
                     amtDisp = eSrc === "Add" ? `<span class="text-green">+ ₹ ${data.amount}</span>` : `<span class="text-red">- ₹ ${data.amount}</span>`;
@@ -1201,7 +1293,6 @@
                 else if(svc.includes("Cash Deposit")) { amtDisp = `<span class="text-red">- ₹ ${data.amount}</span>`; } 
                 else { amtDisp = `<span class="text-green">+ ₹ ${data.amount}</span>`; }
                 
-                // Adjust Plus/Minus specifically if a Wallet Filter is active
                 if(sel !== "All") {
                     let imp = 0;
                     if(data.category === "Adjustment") {
@@ -1217,7 +1308,7 @@
                     } else if (sel === "Fino1" || sel === "Fino2" || sel === "Payworld" || sel === "Paynearby") {
                         if (svc.includes("Payment Bank") || (svc.includes("Services") && svc !== "Other Services")) imp = data.amount;
                         else if (svc.includes("Cash Deposit") || (svc === "Shop Expense" && eSrc === sel) || (svc === "Other Services" && bSrc === sel)) imp = -data.amount;
-                    } else { // Banks
+                    } else {
                         if ((svc === "UPI Cash Given" && bSrc === sel) || (svc === "Self Bank Deposit" && bSrc === sel) || (svc === "Other Services" && bSrc === sel)) imp = data.amount;
                         else if ((svc === "Money Transfer" && bSrc === sel) || (svc === "Self Bank Withdrawal" && bSrc === sel) || (svc === "Shop Expense" && eSrc === sel)) imp = -data.amount;
                     }
