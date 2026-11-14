@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pusdekar Online Center - Simple Management</title>
+    <title>Pusdekar Services - Simple Management</title>
     <style>
         :root {
             --primary: #2563eb; --primary-dark: #1d4ed8;
@@ -80,7 +80,7 @@
 
     <!-- ================= SIDEBAR ================= -->
     <div class="sidebar no-print">
-        <div class="sidebar-brand"><span>⚡ Pusdekar Online</span></div>
+        <div class="sidebar-brand"><span>⚡ Pusdekar Services</span></div>
         <ul class="sidebar-menu">
             <li class="active" id="menuDash" onclick="switchTab('dashboard')">📊 डॅशबोर्ड व एंट्री</li>
             <li id="menuMonitoring" onclick="switchTab('monitoring')">📈 बिझनेस मॉनिटरिंग</li>
@@ -98,7 +98,7 @@
     <!-- ================= MAIN CONTENT ================= -->
     <div class="main-content">
         <div class="header">
-            <div><h2>Pusdekar Online Center</h2></div>
+            <div><h2>Pusdekar Services</h2></div>
         </div>
 
         <!-- ================= VIEW 1: DASHBOARD (ENTRY + QUICK LINKS) ================= -->
@@ -156,34 +156,73 @@
                     </div>
                 </div>
 
-                <!-- INTERNAL TRANSFER ROW -->
+                <!-- INTERNAL TRANSFER ROW (Added Mahapower) -->
                 <div class="form-row" id="transferRow" style="display:none; background:#f3e8ff; padding:10px; border-radius:6px; border:1px dashed #a855f7;">
                     <div class="form-group" style="max-width: 250px;">
                         <label style="color:#7e22ce;">कुठून पैसे काढले? (From) *</label>
                         <select id="transferFrom" style="border-color:#d8b4fe;">
                             <option value="" disabled selected>-- 👇 खाते निवडा --</option>
-                            <option value="Cash">Cash in Hand</option><option value="Fino1">Fino Dipak</option><option value="Fino2">Fino Pallavi</option><option value="Payworld">Payworld</option><option value="Paynearby">Paynearby</option>
-                            <option value="AXIS-2669">AXIS-2669</option><option value="BOI-0005">BOI-0005</option><option value="BOI-0168">BOI-0168</option><option value="WANA-0027">WANA-0027</option><option value="BOI-4281">BOI-4281</option><option value="AXIS-12548">AXIS-12548</option><option value="BOI-0735">BOI-0735</option><option value="UNION-1529">UNION-1529</option><option value="WANA-31">WANA-31</option>
+                            <option value="Cash">Cash in Hand</option>
+                            <option value="Fino1">Fino Dipak</option>
+                            <option value="Fino2">Fino Pallavi</option>
+                            <option value="Payworld">Payworld</option>
+                            <option value="Paynearby">Paynearby</option>
+                            <option value="Mahapower">Mahapower</option>
+                            <option value="AXIS-2669">AXIS-2669</option>
+                            <option value="BOI-0005">BOI-0005</option>
+                            <option value="BOI-0168">BOI-0168</option>
+                            <option value="WANA-0027">WANA-0027</option>
+                            <option value="BOI-4281">BOI-4281</option>
+                            <option value="AXIS-12548">AXIS-12548</option>
+                            <option value="BOI-0735">BOI-0735</option>
+                            <option value="UNION-1529">UNION-1529</option>
+                            <option value="WANA-31">WANA-31</option>
                         </select>
                     </div>
                     <div class="form-group" style="max-width: 250px;">
                         <label style="color:#7e22ce;">कुठे जमा केले? (To) *</label>
                         <select id="transferTo" style="border-color:#d8b4fe;">
                             <option value="" disabled selected>-- 👇 खाते निवडा --</option>
-                            <option value="Cash">Cash in Hand</option><option value="Fino1">Fino Dipak</option><option value="Fino2">Fino Pallavi</option><option value="Payworld">Payworld</option><option value="Paynearby">Paynearby</option>
-                            <option value="AXIS-2669">AXIS-2669</option><option value="BOI-0005">BOI-0005</option><option value="BOI-0168">BOI-0168</option><option value="WANA-0027">WANA-0027</option><option value="BOI-4281">BOI-4281</option><option value="AXIS-12548">AXIS-12548</option><option value="BOI-0735">BOI-0735</option><option value="UNION-1529">UNION-1529</option><option value="WANA-31">WANA-31</option>
+                            <option value="Cash">Cash in Hand</option>
+                            <option value="Fino1">Fino Dipak</option>
+                            <option value="Fino2">Fino Pallavi</option>
+                            <option value="Payworld">Payworld</option>
+                            <option value="Paynearby">Paynearby</option>
+                            <option value="Mahapower">Mahapower</option>
+                            <option value="AXIS-2669">AXIS-2669</option>
+                            <option value="BOI-0005">BOI-0005</option>
+                            <option value="BOI-0168">BOI-0168</option>
+                            <option value="WANA-0027">WANA-0027</option>
+                            <option value="BOI-4281">BOI-4281</option>
+                            <option value="AXIS-12548">AXIS-12548</option>
+                            <option value="BOI-0735">BOI-0735</option>
+                            <option value="UNION-1529">UNION-1529</option>
+                            <option value="WANA-31">WANA-31</option>
                         </select>
                     </div>
                 </div>
 
-                <!-- ADJUSTMENT ROW -->
+                <!-- ADJUSTMENT ROW (Added Mahapower) -->
                 <div class="form-row" id="adjustmentRow" style="display:none; background:#e0f2fe; padding:10px; border-radius:6px; border:1px dashed #0ea5e9;">
                     <div class="form-group" style="max-width: 250px;">
                         <label style="color:#0369a1;">कोणते खाते? *</label>
                         <select id="adjAccount" style="border-color:#7dd3fc;">
                             <option value="" disabled selected>-- 👇 खाते निवडा --</option>
-                            <option value="Cash">Cash in Hand</option><option value="Fino1">Fino Dipak</option><option value="Fino2">Fino Pallavi</option><option value="Payworld">Payworld</option><option value="Paynearby">Paynearby</option>
-                            <option value="AXIS-2669">AXIS-2669</option><option value="BOI-0005">BOI-0005</option><option value="BOI-0168">BOI-0168</option><option value="WANA-0027">WANA-0027</option><option value="BOI-4281">BOI-4281</option><option value="AXIS-12548">AXIS-12548</option><option value="BOI-0735">BOI-0735</option><option value="UNION-1529">UNION-1529</option><option value="WANA-31">WANA-31</option>
+                            <option value="Cash">Cash in Hand</option>
+                            <option value="Fino1">Fino Dipak</option>
+                            <option value="Fino2">Fino Pallavi</option>
+                            <option value="Payworld">Payworld</option>
+                            <option value="Paynearby">Paynearby</option>
+                            <option value="Mahapower">Mahapower</option>
+                            <option value="AXIS-2669">AXIS-2669</option>
+                            <option value="BOI-0005">BOI-0005</option>
+                            <option value="BOI-0168">BOI-0168</option>
+                            <option value="WANA-0027">WANA-0027</option>
+                            <option value="BOI-4281">BOI-4281</option>
+                            <option value="AXIS-12548">AXIS-12548</option>
+                            <option value="BOI-0735">BOI-0735</option>
+                            <option value="UNION-1529">UNION-1529</option>
+                            <option value="WANA-31">WANA-31</option>
                         </select>
                     </div>
                     <div class="form-group" style="max-width: 250px;">
@@ -206,6 +245,7 @@
                             <option value="Fino2">Fino Pallavi</option>
                             <option value="Payworld">Payworld</option>
                             <option value="Paynearby">Paynearby</option>
+                            <option value="Mahapower">Mahapower</option>
                             <option value="AXIS-2669">AXIS-2669 UPI</option>
                             <option value="BOI-0005">BOI-0005 UPI</option>
                             <option value="BOI-0168">BOI-0168 UPI</option>
@@ -317,6 +357,11 @@
                                 <span style="display: block; font-size: 11px; color: #64748b; font-weight: bold; margin-bottom: 4px;">Paynearby</span>
                                 <strong id="monBalPaynearby" style="font-size: 14px; color: #ec4899;">₹ 0</strong>
                             </div>
+                            <!-- Added Mahapower Wallet Box -->
+                            <div style="background: white; padding: 10px; border-radius: 6px; border: 1px solid #bfdbfe; text-align: center;">
+                                <span style="display: block; font-size: 11px; color: #64748b; font-weight: bold; margin-bottom: 4px;">Mahapower</span>
+                                <strong id="monBalMahapower" style="font-size: 14px; color: #0ea5e9;">₹ 0</strong>
+                            </div>
                         </div>
                     </div>
 
@@ -427,6 +472,7 @@
                         <option value="Fino2">Fino Pallavi</option>
                         <option value="Payworld">Payworld</option>
                         <option value="Paynearby">Paynearby</option>
+                        <option value="Mahapower">Mahapower</option>
                         <option value="AXIS-2669">AXIS-2669</option>
                         <option value="BOI-0005">BOI-0005</option>
                         <option value="BOI-0168">BOI-0168</option>
@@ -610,8 +656,6 @@
 
         function searchCustomer() {
             const mobile = document.getElementById('mobile').value; const msgSpan = document.getElementById('searchMsg');
-            const st = document.getElementById('serviceType').value;
-            // Internal Transfer and Adjustment don't mandate customer checking usually, but let's keep it safe.
             if (mobile.length === 10) {
                 db.collection("customers").doc(mobile).get().then((doc) => {
                     if (doc.exists) { 
@@ -735,7 +779,7 @@
 
         function sendWhatsApp(mobile, details, service, amount) {
             let promo = localStorage.getItem("wa_promo_msg") || "\n*आमच्या इतर सेवा:* पॅन कार्ड, इत्यादी.";
-            let waMsg = `*Pusdekar Online Center*\nनमस्कार *${details}*,\nतुमचा *${service}* चा व्यवहार यशस्वी झाला आहे.\nरक्कम: ₹${amount}\nधन्यवाद! 🙏\n${promo}`;
+            let waMsg = `*Pusdekar Services*\nनमस्कार *${details}*,\nतुमचा *${service}* चा व्यवहार यशस्वी झाला आहे.\nरक्कम: ₹${amount}\nधन्यवाद! 🙏\n${promo}`;
             let waUrl = `https://wa.me/91${mobile}?text=${encodeURIComponent(waMsg)}`;
             window.open(waUrl, '_blank');
         }
@@ -980,8 +1024,8 @@
                 });
             }
 
-            // -------- बॅलन्स मोजणी (Wallet & Bank Balances) --------
-            let cBal = 0, f1Bal = 0, f2Bal = 0, pwBal = 0, pnBal = 0;
+            // -------- बॅलन्स मोजणी (Wallet & Bank Balances including Mahapower) --------
+            let cBal = 0, f1Bal = 0, f2Bal = 0, pwBal = 0, pnBal = 0, mpBal = 0;
             let bBal = {
                 "AXIS-2669": 0, "BOI-0005": 0, "BOI-0168": 0, "WANA-0027": 0, 
                 "BOI-4281": 0, "AXIS-12548": 0, "BOI-0735": 0, "UNION-1529": 0, "WANA-31": 0
@@ -1002,18 +1046,29 @@
                     else if(bSrc === "Fino2") f2Bal += impact;
                     else if(bSrc === "Payworld") pwBal += impact;
                     else if(bSrc === "Paynearby") pnBal += impact;
+                    else if(bSrc === "Mahapower") mpBal += impact;
                     else if(bBal[bSrc] !== undefined) bBal[bSrc] += impact;
                 } 
                 // Add Internal Transfers
                 else if (svc === "Internal Transfer") {
-                    if(bSrc === "Cash") cBal -= amt; else if(bSrc === "Fino1") f1Bal -= amt; else if(bSrc === "Fino2") f2Bal -= amt; else if(bSrc === "Payworld") pwBal -= amt; else if(bSrc === "Paynearby") pnBal -= amt; else if(bBal[bSrc] !== undefined) bBal[bSrc] -= amt;
-                    if(eSrc === "Cash") cBal += amt; else if(eSrc === "Fino1") f1Bal += amt; else if(eSrc === "Fino2") f2Bal += amt; else if(eSrc === "Payworld") pwBal += amt; else if(eSrc === "Paynearby") pnBal += amt; else if(bBal[eSrc] !== undefined) bBal[eSrc] += amt;
+                    if(bSrc === "Cash") cBal -= amt; 
+                    else if(bSrc === "Fino1") f1Bal -= amt; 
+                    else if(bSrc === "Fino2") f2Bal -= amt; 
+                    else if(bSrc === "Payworld") pwBal -= amt; 
+                    else if(bSrc === "Paynearby") pnBal -= amt; 
+                    else if(bSrc === "Mahapower") mpBal -= amt; 
+                    else if(bBal[bSrc] !== undefined) bBal[bSrc] -= amt;
+
+                    if(eSrc === "Cash") cBal += amt; 
+                    else if(eSrc === "Fino1") f1Bal += amt; 
+                    else if(eSrc === "Fino2") f2Bal += amt; 
+                    else if(eSrc === "Payworld") pwBal += amt; 
+                    else if(eSrc === "Paynearby") pnBal += amt; 
+                    else if(eSrc === "Mahapower") mpBal += amt; 
+                    else if(bBal[eSrc] !== undefined) bBal[eSrc] += amt;
                 }
                 // General Transactions
                 else {
-                    let finalImpact = (svc.includes("Payment Bank") || svc.includes("Payworld Services") || svc.includes("Paynearby Services") || svc === "UPI Cash Given" || svc === "Self Bank Deposit" || (svc === "Shop Expense" && eSrc === "Cash")) ? -amt : 
-                                      (svc.includes("Cash Deposit") || svc === "Money Transfer" || svc === "Self Bank Withdrawal" || svc === "Other Services") ? amt : 0;
-                    
                     if (svc.includes("Cash Deposit") || svc === "Money Transfer" || svc === "Self Bank Withdrawal" || (svc === "Other Services" && bSrc === "Cash")) cBal += amt;
                     else if (svc.includes("Payment Bank") || svc.includes("Payworld Services") || svc.includes("Paynearby Services") || svc === "UPI Cash Given" || svc === "Self Bank Deposit" || (svc === "Shop Expense" && eSrc === "Cash")) cBal -= amt;
                     
@@ -1029,7 +1084,11 @@
                     if(bBal[eSrc] !== undefined && svc === "Shop Expense") {
                         bBal[eSrc] -= amt;
                     } else if (svc === "Shop Expense") {
-                        if(eSrc === "Fino1") f1Bal -= amt; else if(eSrc === "Fino2") f2Bal -= amt; else if(eSrc === "Payworld") pwBal -= amt; else if(eSrc === "Paynearby") pnBal -= amt;
+                        if(eSrc === "Fino1") f1Bal -= amt; 
+                        else if(eSrc === "Fino2") f2Bal -= amt; 
+                        else if(eSrc === "Payworld") pwBal -= amt; 
+                        else if(eSrc === "Paynearby") pnBal -= amt;
+                        else if(eSrc === "Mahapower") mpBal -= amt;
                     }
                 }
                 
@@ -1042,6 +1101,7 @@
             let tElF2 = document.getElementById('monBalFino2'); if(tElF2) tElF2.innerText = "₹ " + f2Bal;
             let tElPw = document.getElementById('monBalPayworld'); if(tElPw) tElPw.innerText = "₹ " + pwBal;
             let tElPn = document.getElementById('monBalPaynearby'); if(tElPn) tElPn.innerText = "₹ " + pnBal;
+            let tElMp = document.getElementById('monBalMahapower'); if(tElMp) tElMp.innerText = "₹ " + mpBal;
 
             let bGrid = document.getElementById('monBankBalancesGrid');
             let totalBankBal = 0;
@@ -1053,7 +1113,7 @@
                 }
             }
 
-            let overall = cBal + f1Bal + f2Bal + pwBal + pnBal + totalBankBal;
+            let overall = cBal + f1Bal + f2Bal + pwBal + pnBal + mpBal + totalBankBal;
             let overallEl = document.getElementById('monTotalOverallBalance');
             if(overallEl) overallEl.innerText = "₹ " + overall;
             // -------------------------------------------------------------
@@ -1065,7 +1125,6 @@
             
             let filtered = allTransactions.filter(item => {
                 if(item.category === "Mahaonline" || item.payStatus === "Udhar") return false;
-                if(item.service && item.service.includes("Mahapower")) return false;
                 
                 let match = true;
                 
@@ -1081,8 +1140,10 @@
                         if (svc.includes("Cash Deposit") || svc === "Money Transfer" || svc === "Self Bank Withdrawal" || (svc === "Other Services" && bSrc === "Cash")) match = true;
                         else if (svc.includes("Payment Bank") || svc.includes("Payworld Services") || svc.includes("Paynearby Services") || svc === "UPI Cash Given" || svc === "Self Bank Deposit" || (svc === "Shop Expense" && eSrc === "Cash")) match = true;
                         else match = (bSrc === "Cash");
+                    } else if (sel === "Mahapower") {
+                        match = (bSrc === "Mahapower" || eSrc === "Mahapower");
                     } else if (sel === "Fino1" || sel === "Fino2" || sel === "Payworld" || sel === "Paynearby") {
-                        if (svc.includes("Payment Bank") || svc.includes("Services") && svc !== "Other Services") match = svc.includes(sel) || svc.includes(sel.replace('Fino1','Fino Dipak').replace('Fino2','Fino Pallavi'));
+                        if (svc.includes("Payment Bank") || (svc.includes("Services") && svc !== "Other Services")) match = svc.includes(sel) || svc.includes(sel.replace('Fino1','Fino Dipak').replace('Fino2','Fino Pallavi'));
                         else if (svc.includes("Cash Deposit") || (svc === "Shop Expense" && eSrc === sel) || (svc === "Other Services" && bSrc === sel)) match = true;
                         else match = false;
                     } else { // Banks
@@ -1119,7 +1180,6 @@
                 let bSrc = data.bankSource || "-"; let eSrc = data.expenseSource || "-"; let svc = data.service || "-";
                 let svcDisp = svc; let amtDisp = `₹ ${data.amount}`;
                 
-                let isPlus = false; let isMinus = false;
                 let hideWa = false; // Hide WhatsApp button for transfers/adjustments
 
                 // Base UI based on service
@@ -1152,8 +1212,10 @@
                     } else if (sel === "Cash") {
                         if (svc.includes("Cash Deposit") || svc === "Money Transfer" || svc === "Self Bank Withdrawal" || (svc === "Other Services" && bSrc === "Cash")) imp = data.amount;
                         else if (svc.includes("Payment Bank") || svc.includes("Payworld Services") || svc.includes("Paynearby Services") || svc === "UPI Cash Given" || svc === "Self Bank Deposit" || (svc === "Shop Expense" && eSrc === "Cash")) imp = -data.amount;
+                    } else if (sel === "Mahapower") {
+                        if (svc === "Shop Expense" && eSrc === "Mahapower") imp = -data.amount;
                     } else if (sel === "Fino1" || sel === "Fino2" || sel === "Payworld" || sel === "Paynearby") {
-                        if (svc.includes("Payment Bank") || svc.includes("Services") && svc !== "Other Services") imp = data.amount;
+                        if (svc.includes("Payment Bank") || (svc.includes("Services") && svc !== "Other Services")) imp = data.amount;
                         else if (svc.includes("Cash Deposit") || (svc === "Shop Expense" && eSrc === sel) || (svc === "Other Services" && bSrc === sel)) imp = -data.amount;
                     } else { // Banks
                         if ((svc === "UPI Cash Given" && bSrc === sel) || (svc === "Self Bank Deposit" && bSrc === sel) || (svc === "Other Services" && bSrc === sel)) imp = data.amount;
