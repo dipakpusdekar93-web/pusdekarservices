@@ -120,6 +120,7 @@
         <ul class="sidebar-menu">
             <li class="active" id="menuDash" onclick="switchTab('dashboard')">📊 डॅशबोर्ड व एंट्री</li>
             <li id="menuMonitoring" onclick="switchTab('monitoring')">📈 बिझनेस मॉनिटरिंग</li>
+            <li id="menuFunds" onclick="switchTab('funds')">💰 फंड व उधारी</li>
             <li id="menuBankDep" onclick="switchTab('bankDep')">🏦 बँक कॅश डिपॉझिट</li>
             <li id="menuStatement" onclick="switchTab('statement')">📑 स्टेटमेंट व रिपोर्ट्स</li>
             <li id="menuCustomers" onclick="switchTab('customers')">👥 ग्राहकांची यादी</li>
@@ -181,6 +182,7 @@
                             <option value="Fino2">Fino Pallavi</option>
                             <option value="Payworld">Payworld</option>
                             <option value="Paynearby">Paynearby</option>
+                            <option value="Pay1">Pay1</option>
                         </select>
                     </div>
                     <div class="form-group" style="max-width: 250px;">
@@ -203,6 +205,7 @@
                             <option value="Fino2">Fino Pallavi</option>
                             <option value="Payworld">Payworld</option>
                             <option value="Paynearby">Paynearby</option>
+                            <option value="Pay1">Pay1</option>
                             <option value="Mahapower">Mahapower</option>
                             <option value="AXIS-2669">AXIS-2669</option>
                             <option value="BOI-0005">BOI-0005</option>
@@ -224,6 +227,7 @@
                             <option value="Fino2">Fino Pallavi</option>
                             <option value="Payworld">Payworld</option>
                             <option value="Paynearby">Paynearby</option>
+                            <option value="Pay1">Pay1</option>
                             <option value="Mahapower">Mahapower</option>
                             <option value="AXIS-2669">AXIS-2669</option>
                             <option value="BOI-0005">BOI-0005</option>
@@ -249,6 +253,7 @@
                             <option value="Fino2">Fino Pallavi</option>
                             <option value="Payworld">Payworld</option>
                             <option value="Paynearby">Paynearby</option>
+                            <option value="Pay1">Pay1</option>
                             <option value="Mahapower">Mahapower</option>
                             <option value="AXIS-2669">AXIS-2669</option>
                             <option value="BOI-0005">BOI-0005</option>
@@ -281,6 +286,7 @@
                             <option value="Fino2">Fino Pallavi</option>
                             <option value="Payworld">Payworld</option>
                             <option value="Paynearby">Paynearby</option>
+                            <option value="Pay1">Pay1</option>
                             <option value="Mahapower">Mahapower</option>
                             <option value="AXIS-2669">AXIS-2669 UPI</option>
                             <option value="BOI-0005">BOI-0005 UPI</option>
@@ -397,6 +403,10 @@
                                 <strong id="monBalPaynearby" style="font-size: 14px; color: #ec4899;">₹ 0</strong>
                             </div>
                             <div style="background: white; padding: 10px; border-radius: 6px; border: 1px solid #bfdbfe; text-align: center;">
+                                <span style="display: block; font-size: 11px; color: #64748b; font-weight: bold; margin-bottom: 4px;">Pay1</span>
+                                <strong id="monBalPay1" style="font-size: 14px; color: #14b8a6;">₹ 0</strong>
+                            </div>
+                            <div style="background: white; padding: 10px; border-radius: 6px; border: 1px solid #bfdbfe; text-align: center;">
                                 <span style="display: block; font-size: 11px; color: #64748b; font-weight: bold; margin-bottom: 4px;">Mahapower</span>
                                 <strong id="monBalMahapower" style="font-size: 14px; color: #0ea5e9;">₹ 0</strong>
                             </div>
@@ -447,6 +457,62 @@
                             <tbody id="monCustomerBody"></tbody>
                         </table>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 1.8: FUND & UDHARI MANAGER ================= -->
+        <div id="viewFunds" class="view-section">
+            <!-- ४ लाईव्ह फंड कार्ड्स -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 15px;">
+                <div style="background: white; padding: 15px; border-radius: 8px; border-top: 4px solid #2563eb; box-shadow: var(--card-shadow); text-align: center;">
+                    <h4 style="margin:0 0 5px 0; color:#64748b;">🏪 दुकान खर्च फंड</h4>
+                    <h2 id="fundDukanBal" style="margin:0; color:#2563eb;">₹ 0</h2>
+                    <small style="color:#64748b;">रोजचे ₹५०० - दुकान खर्च</small>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 8px; border-top: 4px solid #059669; box-shadow: var(--card-shadow); text-align: center;">
+                    <h4 style="margin:0 0 5px 0; color:#64748b;">🏠 घरखर्च फंड</h4>
+                    <h2 id="fundGharBal" style="margin:0; color:#059669;">₹ 0</h2>
+                    <small style="color:#64748b;">उरलेल्या रकमेचे ६५%</small>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 8px; border-top: 4px solid #8b5cf6; box-shadow: var(--card-shadow); text-align: center;">
+                    <h4 style="margin:0 0 5px 0; color:#64748b;">💎 बचत / इमर्जन्सी</h4>
+                    <h2 id="fundBachatBal" style="margin:0; color:#8b5cf6;">₹ 0</h2>
+                    <small style="color:#64748b;">२५% + अतिरिक्त मदत फंड</small>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 8px; border-top: 4px solid #d97706; box-shadow: var(--card-shadow); text-align: center;">
+                    <h4 style="margin:0 0 5px 0; color:#64748b;">🤝 मदत फंड (उधारी)</h4>
+                    <h2 id="fundMadatBal" style="margin:0; color:#d97706;">₹ 0</h2>
+                    <small id="fundMadatLimitTxt" style="color:#d97706; font-weight:bold;">कमाल मर्यादा: ₹3,000</small>
+                </div>
+            </div>
+
+            <!-- घरखर्च / बचत खर्च / उधारी नोंद फॉर्म -->
+            <div class="container" style="border-left: 4px solid #d97706;">
+                <h3 style="margin-top:0; color:#b45309;">📝 घरखर्च किंवा उधारी नोंदवा</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>व्यवहाराचा प्रकार *</label>
+                        <select id="fTxnType">
+                            <option value="Udhari">🤝 उधारी / मदत दिली (मदत फंडातून)</option>
+                            <option value="Ghar">🏠 घरखर्च केला (घरखर्च फंडातून)</option>
+                            <option value="Bachat">💎 बचतीतून काढले (बचत फंडातून)</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>नाव / कारण *</label><input type="text" id="fTxnName" placeholder="उदा. रमेश पाटील किंवा किराणा"></div>
+                    <div class="form-group"><label>रक्कम (₹) *</label><input type="number" id="fTxnAmt" placeholder="रक्कम"></div>
+                </div>
+                <button class="save-btn" style="background:#d97706;" onclick="saveFundTransaction()">💾 नोंद सेव्ह करा</button>
+            </div>
+
+            <!-- येणे बाकी (उधारी यादी) -->
+            <div class="container" style="border-left: 4px solid #dc2626;">
+                <h3 style="margin-top:0; color:#dc2626;">📋 उधारी येणे बाकी (Pending Udhari)</h3>
+                <div class="table-responsive" style="box-shadow:none; border:none; margin-bottom:0;">
+                    <table style="min-width:unset;">
+                        <thead><tr><th>तारीख</th><th>व्यक्तीचे नाव</th><th>रक्कम (₹)</th><th>कृती</th></tr></thead>
+                        <tbody id="pendingUdhariBody"></tbody>
+                    </table>
                 </div>
             </div>
         </div>
@@ -508,6 +574,7 @@
                         <option value="Fino2">Fino Pallavi</option>
                         <option value="Payworld">Payworld</option>
                         <option value="Paynearby">Paynearby</option>
+                        <option value="Pay1">Pay1</option>
                         <option value="Mahapower">Mahapower</option>
                         <option value="AXIS-2669">AXIS-2669</option>
                         <option value="BOI-0005">BOI-0005</option>
@@ -643,7 +710,7 @@
 
         firebase.auth().onAuthStateChanged((user) => { 
             if (!user) { window.location.href = "login.html"; }
-            else { loadDataFromFirebase(); loadCustomersList(); loadQuickLinks(); loadBankDeposits(); } 
+            else { loadDataFromFirebase(); loadCustomersList(); loadQuickLinks(); loadBankDeposits(); loadFundTransactions(); } 
         });
 
         function logoutUser() { firebase.auth().signOut().then(() => { window.location.href = "login.html"; }); }
@@ -654,6 +721,7 @@
             
             if(tabName === 'dashboard') { document.getElementById('viewDashboard').classList.add('active-view'); document.getElementById('menuDash').classList.add('active'); } 
             else if(tabName === 'monitoring') { document.getElementById('viewMonitoring').classList.add('active-view'); document.getElementById('menuMonitoring').classList.add('active'); }
+            else if(tabName === 'funds') { document.getElementById('viewFunds').classList.add('active-view'); document.getElementById('menuFunds').classList.add('active'); }
             else if(tabName === 'bankDep') { document.getElementById('viewBankDep').classList.add('active-view'); document.getElementById('menuBankDep').classList.add('active'); }
             else if(tabName === 'statement') { document.getElementById('viewStatement').classList.add('active-view'); document.getElementById('menuStatement').classList.add('active'); } 
             else if(tabName === 'customers') { document.getElementById('viewCustomers').classList.add('active-view'); document.getElementById('menuCustomers').classList.add('active'); }
@@ -962,6 +1030,7 @@
                 else if(aepsPortal === "Fino2") service = aepsType === "Withdrawal" ? "Fino Pallavi Payment Bank" : "Fino Pallavi Cash Deposit";
                 else if(aepsPortal === "Payworld") service = aepsType === "Withdrawal" ? "Payworld Services" : "Payworld Cash Deposit";
                 else if(aepsPortal === "Paynearby") service = aepsType === "Withdrawal" ? "Paynearby Services" : "Paynearby Cash Deposit";
+                else if(aepsPortal === "Pay1") service = aepsType === "Withdrawal" ? "Pay1 Services" : "Pay1 Cash Deposit";
             }
             else if (baseService === "Shop Expense") {
                 finalExpenseSource = expenseSource;
@@ -1005,9 +1074,13 @@
                 document.getElementById('serviceType').value = "Internal Transfer";
                 document.getElementById('transferFrom').value = data.bankSource;
                 document.getElementById('transferTo').value = data.expenseSource;
-            } else if(st.includes("Cash Deposit") || st.includes("Payment Bank") || st.includes("Payworld Services") || st.includes("Paynearby Services")) {
+            } else if(st.includes("Cash Deposit") || st.includes("Payment Bank") || st.includes("Payworld Services") || st.includes("Paynearby Services") || st.includes("Pay1 Services")) {
                 document.getElementById('serviceType').value = "AEPS";
-                if(st.includes("Fino Dipak") || st.includes("Fino1")) document.getElementById('aepsPortal').value = "Fino1"; else if(st.includes("Fino Pallavi") || st.includes("Fino2")) document.getElementById('aepsPortal').value = "Fino2"; else if(st.includes("Payworld")) document.getElementById('aepsPortal').value = "Payworld"; else if(st.includes("Paynearby")) document.getElementById('aepsPortal').value = "Paynearby";
+                if(st.includes("Fino Dipak") || st.includes("Fino1")) document.getElementById('aepsPortal').value = "Fino1";
+                else if(st.includes("Fino Pallavi") || st.includes("Fino2")) document.getElementById('aepsPortal').value = "Fino2";
+                else if(st.includes("Payworld")) document.getElementById('aepsPortal').value = "Payworld";
+                else if(st.includes("Paynearby")) document.getElementById('aepsPortal').value = "Paynearby";
+                else if(st.includes("Pay1")) document.getElementById('aepsPortal').value = "Pay1";
                 if(st.includes("Cash Deposit")) document.getElementById('aepsType').value = "Deposit"; else document.getElementById('aepsType').value = "Withdrawal";
             } else { document.getElementById('serviceType').value = st; }
             
@@ -1125,8 +1198,8 @@
                 });
             }
 
-            // -------- बॅलन्स मोजणी (Wallet & Bank Balances including Mahapower) --------
-            let cBal = 0, f1Bal = 0, f2Bal = 0, pwBal = 0, pnBal = 0, mpBal = 0;
+            // -------- बॅलन्स मोजणी (Wallet & Bank Balances including Pay1 & Mahapower) --------
+            let cBal = 0, f1Bal = 0, f2Bal = 0, pwBal = 0, pnBal = 0, p1Bal = 0, mpBal = 0;
             let bBal = {
                 "AXIS-2669": 0, "BOI-0005": 0, "BOI-0168": 0, "WANA-0027": 0, 
                 "BOI-4281": 0, "AXIS-12548": 0, "BOI-0735": 0, "UNION-1529": 0, "WANA-31": 0
@@ -1146,6 +1219,7 @@
                     else if(bSrc === "Fino2") f2Bal += impact;
                     else if(bSrc === "Payworld") pwBal += impact;
                     else if(bSrc === "Paynearby") pnBal += impact;
+                    else if(bSrc === "Pay1") p1Bal += impact;
                     else if(bSrc === "Mahapower") mpBal += impact;
                     else if(bBal[bSrc] !== undefined) bBal[bSrc] += impact;
                 } 
@@ -1155,6 +1229,7 @@
                     else if(bSrc === "Fino2") f2Bal -= amt; 
                     else if(bSrc === "Payworld") pwBal -= amt; 
                     else if(bSrc === "Paynearby") pnBal -= amt; 
+                    else if(bSrc === "Pay1") p1Bal -= amt; 
                     else if(bSrc === "Mahapower") mpBal -= amt; 
                     else if(bBal[bSrc] !== undefined) bBal[bSrc] -= amt;
 
@@ -1163,17 +1238,19 @@
                     else if(eSrc === "Fino2") f2Bal += amt; 
                     else if(eSrc === "Payworld") pwBal += amt; 
                     else if(eSrc === "Paynearby") pnBal += amt; 
+                    else if(eSrc === "Pay1") p1Bal += amt; 
                     else if(eSrc === "Mahapower") mpBal += amt; 
                     else if(bBal[eSrc] !== undefined) bBal[eSrc] += amt;
                 }
                 else {
                     if (svc.includes("Cash Deposit") || svc === "Money Transfer" || svc === "Self Bank Withdrawal" || (svc === "Other Services" && bSrc === "Cash")) cBal += amt;
-                    else if (svc.includes("Payment Bank") || svc.includes("Payworld Services") || svc.includes("Paynearby Services") || svc === "UPI Cash Given" || svc === "Self Bank Deposit" || (svc === "Shop Expense" && eSrc === "Cash")) cBal -= amt;
+                    else if (svc.includes("Payment Bank") || svc.includes("Payworld Services") || svc.includes("Paynearby Services") || svc.includes("Pay1 Services") || svc === "UPI Cash Given" || svc === "Self Bank Deposit" || (svc === "Shop Expense" && eSrc === "Cash")) cBal -= amt;
                     
                     if(svc.includes("Fino Dipak") || svc.includes("Fino1")) { if(svc.includes("Payment Bank")) f1Bal += amt; else if(svc.includes("Cash Deposit")) f1Bal -= amt; }
                     else if(svc.includes("Fino Pallavi") || svc.includes("Fino2")) { if(svc.includes("Payment Bank")) f2Bal += amt; else if(svc.includes("Cash Deposit")) f2Bal -= amt; }
                     else if(svc.includes("Payworld")) { if(svc.includes("Services")) pwBal += amt; else if(svc.includes("Cash Deposit")) pwBal -= amt; }
                     else if(svc.includes("Paynearby")) { if(svc.includes("Services")) pnBal += amt; else if(svc.includes("Cash Deposit")) pnBal -= amt; }
+                    else if(svc.includes("Pay1")) { if(svc.includes("Services")) p1Bal += amt; else if(svc.includes("Cash Deposit")) p1Bal -= amt; }
                     
                     if(bBal[bSrc] !== undefined) {
                         if(svc === "UPI Cash Given" || svc === "Self Bank Deposit" || svc === "Other Services") bBal[bSrc] += amt;
@@ -1186,6 +1263,7 @@
                         else if(eSrc === "Fino2") f2Bal -= amt; 
                         else if(eSrc === "Payworld") pwBal -= amt; 
                         else if(eSrc === "Paynearby") pnBal -= amt;
+                        else if(eSrc === "Pay1") p1Bal -= amt;
                         else if(eSrc === "Mahapower") mpBal -= amt;
                     }
                 }
@@ -1198,6 +1276,7 @@
             let tElF2 = document.getElementById('monBalFino2'); if(tElF2) tElF2.innerText = "₹ " + f2Bal;
             let tElPw = document.getElementById('monBalPayworld'); if(tElPw) tElPw.innerText = "₹ " + pwBal;
             let tElPn = document.getElementById('monBalPaynearby'); if(tElPn) tElPn.innerText = "₹ " + pnBal;
+            let tElP1 = document.getElementById('monBalPay1'); if(tElP1) tElP1.innerText = "₹ " + p1Bal;
             let tElMp = document.getElementById('monBalMahapower'); if(tElMp) tElMp.innerText = "₹ " + mpBal;
 
             let bGrid = document.getElementById('monBankBalancesGrid');
@@ -1210,9 +1289,12 @@
                 }
             }
 
-            let overall = cBal + f1Bal + f2Bal + pwBal + pnBal + mpBal + totalBankBal;
+            let overall = cBal + f1Bal + f2Bal + pwBal + pnBal + p1Bal + mpBal + totalBankBal;
             let overallEl = document.getElementById('monTotalOverallBalance');
             if(overallEl) overallEl.innerText = "₹ " + overall;
+
+            // फंड ऑटो-अपडेट करा
+            calculateAndRenderFunds(dailyIncMap, totalExp);
         }
 
         function filterData() {
@@ -1233,11 +1315,11 @@
                         match = (bSrc === sel || eSrc === sel);
                     } else if (sel === "Cash") {
                         if (svc.includes("Cash Deposit") || svc === "Money Transfer" || svc === "Self Bank Withdrawal" || (svc === "Other Services" && bSrc === "Cash")) match = true;
-                        else if (svc.includes("Payment Bank") || svc.includes("Payworld Services") || svc.includes("Paynearby Services") || svc === "UPI Cash Given" || svc === "Self Bank Deposit" || (svc === "Shop Expense" && eSrc === "Cash")) match = true;
+                        else if (svc.includes("Payment Bank") || svc.includes("Payworld Services") || svc.includes("Paynearby Services") || svc.includes("Pay1 Services") || svc === "UPI Cash Given" || svc === "Self Bank Deposit" || (svc === "Shop Expense" && eSrc === "Cash")) match = true;
                         else match = (bSrc === "Cash");
                     } else if (sel === "Mahapower") {
                         match = (bSrc === "Mahapower" || eSrc === "Mahapower");
-                    } else if (sel === "Fino1" || sel === "Fino2" || sel === "Payworld" || sel === "Paynearby") {
+                    } else if (sel === "Fino1" || sel === "Fino2" || sel === "Payworld" || sel === "Paynearby" || sel === "Pay1") {
                         if (svc.includes("Payment Bank") || (svc.includes("Services") && svc !== "Other Services")) match = svc.includes(sel) || svc.includes(sel.replace('Fino1','Fino Dipak').replace('Fino2','Fino Pallavi'));
                         else if (svc.includes("Cash Deposit") || (svc === "Shop Expense" && eSrc === sel) || (svc === "Other Services" && bSrc === sel)) match = true;
                         else match = false;
@@ -1302,10 +1384,10 @@
                         if(eSrc === sel) imp = data.amount;
                     } else if (sel === "Cash") {
                         if (svc.includes("Cash Deposit") || svc === "Money Transfer" || svc === "Self Bank Withdrawal" || (svc === "Other Services" && bSrc === "Cash")) imp = data.amount;
-                        else if (svc.includes("Payment Bank") || svc.includes("Payworld Services") || svc.includes("Paynearby Services") || svc === "UPI Cash Given" || svc === "Self Bank Deposit" || (svc === "Shop Expense" && eSrc === "Cash")) imp = -data.amount;
+                        else if (svc.includes("Payment Bank") || svc.includes("Payworld Services") || svc.includes("Paynearby Services") || svc.includes("Pay1 Services") || svc === "UPI Cash Given" || svc === "Self Bank Deposit" || (svc === "Shop Expense" && eSrc === "Cash")) imp = -data.amount;
                     } else if (sel === "Mahapower") {
                         if (svc === "Shop Expense" && eSrc === "Mahapower") imp = -data.amount;
-                    } else if (sel === "Fino1" || sel === "Fino2" || sel === "Payworld" || sel === "Paynearby") {
+                    } else if (sel === "Fino1" || sel === "Fino2" || sel === "Payworld" || sel === "Paynearby" || sel === "Pay1") {
                         if (svc.includes("Payment Bank") || (svc.includes("Services") && svc !== "Other Services")) imp = data.amount;
                         else if (svc.includes("Cash Deposit") || (svc === "Shop Expense" && eSrc === sel) || (svc === "Other Services" && bSrc === sel)) imp = -data.amount;
                     } else {
@@ -1326,6 +1408,132 @@
         }
 
         function downloadExcel() { let csv = []; let rows = document.querySelectorAll("#reportTable tr"); for (let i = 0; i < rows.length; i++) { let row = []; let cols = rows[i].querySelectorAll("td, th"); for (let j = 0; j < cols.length; j++) { if(cols[j].classList.contains("no-print")) continue; let data = cols[j].innerText.replace(/(\r\n|\n|\r)/gm, " ").replace(/,/g, " "); row.push('"' + data + '"'); } csv.push(row.join(",")); } let csvFile = new Blob(["\uFEFF"+csv.join("\n")], {type: "text/csv;charset=utf-8;"}); let downloadLink = document.createElement("a"); downloadLink.download = "Pusdekar_Statement.csv"; downloadLink.href = window.URL.createObjectURL(csvFile); downloadLink.style.display = "none"; document.body.appendChild(downloadLink); downloadLink.click(); }
+
+        // ================= FUND & UDHARI MANAGER LOGIC =================
+        let allFundTxns = [];
+        let lastDailyIncMap = {};
+        let lastTotalShopExp = 0;
+        const MADAT_CAP = 3000;
+
+        function loadFundTransactions() {
+            db.collection("fundTransactions").orderBy("timestamp", "desc").onSnapshot(snap => {
+                allFundTxns = [];
+                snap.forEach(doc => allFundTxns.push({ id: doc.id, ...doc.data() }));
+                calculateAndRenderFunds(lastDailyIncMap, lastTotalShopExp);
+            });
+        }
+
+        function saveFundTransaction() {
+            const type = document.getElementById('fTxnType').value;
+            const name = document.getElementById('fTxnName').value.trim();
+            const amt = parseFloat(document.getElementById('fTxnAmt').value) || 0;
+            if(!name || amt <= 0) return alert("⚠️ नाव/कारण आणि रक्कम भरणे आवश्यक आहे!");
+
+            // मदत फंडाची शिल्लक तपासा
+            if(type === "Udhari") {
+                let currentMadat = parseFloat(document.getElementById('fundMadatBal').innerText.replace('₹ ', '')) || 0;
+                if(amt > currentMadat) {
+                    return alert(`⚠️ मदत फंडात फक्त ₹ ${currentMadat} शिल्लक आहेत! त्यापेक्षा जास्त उधारी देता येणार नाही.`);
+                }
+            }
+
+            db.collection("fundTransactions").add({
+                type: type,
+                name: name,
+                amount: amt,
+                status: type === "Udhari" ? "Pending" : "Done",
+                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(() => {
+                document.getElementById('fTxnName').value = "";
+                document.getElementById('fTxnAmt').value = "";
+                alert("नोंद सेव्ह झाली!");
+            });
+        }
+
+        function markUdhariReturned(id) {
+            if(confirm("ही उधारी परत मिळाली का? (पैसे परत मदत फंडात जमा होतील)")) {
+                db.collection("fundTransactions").doc(id).update({ status: "Returned" });
+            }
+        }
+
+        function calculateAndRenderFunds(dailyIncMap, totalShopExp) {
+            lastDailyIncMap = dailyIncMap || {};
+            lastTotalShopExp = totalShopExp || 0;
+
+            let dukan = 0, ghar = 0, bachat = 0, madat = 0;
+
+            // १. प्रत्येक दिवसाच्या कमाईनुसार ऑटोमॅटिक विभागणी
+            let days = Object.values(lastDailyIncMap).sort((a, b) => a.dateObj - b.dateObj);
+            days.forEach(day => {
+                let inc = day.income || 0;
+                if(inc <= 0) return;
+
+                if(inc <= 500) {
+                    dukan += inc;
+                } else {
+                    dukan += 500;
+                    let rem = inc - 500;
+                    if(inc < 1000) {
+                        ghar += rem;
+                    } else {
+                        let gShare = Math.round(rem * 0.65);
+                        let mShare = Math.round(rem * 0.10);
+                        let bShare = rem - gShare - mShare;
+
+                        ghar += gShare;
+                        // ₹3000 मर्यादा (Auto-Cap)
+                        if(madat >= MADAT_CAP) {
+                            bachat += (bShare + mShare);
+                        } else if(madat + mShare > MADAT_CAP) {
+                            let space = MADAT_CAP - madat;
+                            madat += space;
+                            bachat += (bShare + (mShare - space));
+                        } else {
+                            madat += mShare;
+                            bachat += bShare;
+                        }
+                    }
+                }
+            });
+
+            // २. दुकानाचा खर्च (सध्याच्या Shop Expense मधून आपोआप वजा)
+            dukan -= lastTotalShopExp;
+
+            // ३. घरखर्च, बचत खर्च आणि उधारी वजा करा
+            const uBody = document.getElementById('pendingUdhariBody');
+            if(uBody) uBody.innerHTML = "";
+            let pendingCount = 0;
+
+            allFundTxns.forEach(t => {
+                let amt = Number(t.amount) || 0;
+                if(t.type === "Ghar") ghar -= amt;
+                else if(t.type === "Bachat") bachat -= amt;
+                else if(t.type === "Udhari" && t.status === "Pending") {
+                    madat -= amt;
+                    pendingCount++;
+                    if(uBody) {
+                        let dt = t.timestamp ? t.timestamp.toDate().toLocaleDateString('en-IN') : "-";
+                        uBody.innerHTML += `<tr>
+                            <td>${dt}</td>
+                            <td><b>${t.name}</b></td>
+                            <td class="text-red">₹ ${amt}</td>
+                            <td><button class="edit-btn" style="background:#dcfce7; color:#15803d; border-color:#86efac;" onclick="markUdhariReturned('${t.id}')">✔️ परत मिळाले</button></td>
+                        </tr>`;
+                    }
+                }
+            });
+
+            if(uBody && pendingCount === 0) {
+                uBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b;">सध्या कोणतीही उधारी येणे बाकी नाही.</td></tr>`;
+            }
+
+            // ४. कार्ड्सवर आकडे दाखवा
+            document.getElementById('fundDukanBal').innerText = "₹ " + dukan;
+            document.getElementById('fundGharBal').innerText = "₹ " + ghar;
+            document.getElementById('fundBachatBal').innerText = "₹ " + bachat;
+            document.getElementById('fundMadatBal').innerText = "₹ " + madat;
+            document.getElementById('fundMadatLimitTxt').innerText = madat >= MADAT_CAP ? "✅ मर्यादा पूर्ण (₹3,000)" : `शिल्लक मर्यादा: ₹${MADAT_CAP - madat}`;
+        }
     </script>
 </body>
 </html>
