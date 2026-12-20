@@ -492,7 +492,7 @@
                             <option value="All">सर्व (खर्च + उधारी + फंड)</option>
                             <option value="ShopExpense">💸 फक्त दुकानाचा खर्च</option>
                             <option value="OldUdhari">📌 जुनी उधारी (Udhar)</option>
-                            <option value="FundTxns">💰 फंड व्यवहार (घर/बचत/मदत)</option>
+                            <option value="FundTxns">💰 फंड व्यवहार (घर/बचत/मदत/दुकान)</option>
                         </select>
                     </div>
                     <div class="form-group" style="max-width: 150px;"><label>कुठून (From):</label><input type="date" id="monMgmtFrom" onchange="renderMonitoringMgmtTable()"></div>
@@ -518,7 +518,7 @@
                 <div style="background: white; padding: 15px; border-radius: 8px; border-top: 4px solid #2563eb; box-shadow: var(--card-shadow); text-align: center;">
                     <h4 style="margin:0 0 5px 0; color:#64748b;">🏪 दुकान खर्च फंड</h4>
                     <h2 id="fundDukanBal" style="margin:0; color:#2563eb;">₹ 0</h2>
-                    <small style="color:#64748b;">रोजचे ₹५०० - दुकान खर्च</small>
+                    <small style="color:#64748b;">रोजचे ₹१,००० - दुकान खर्च</small>
                 </div>
                 <div style="background: white; padding: 15px; border-radius: 8px; border-top: 4px solid #059669; box-shadow: var(--card-shadow); text-align: center;">
                     <h4 style="margin:0 0 5px 0; color:#64748b;">🏠 घरखर्च फंड</h4>
@@ -539,9 +539,9 @@
 
             <!-- घरखर्च / बचत खर्च / उधारी / दुरुस्ती नोंद फॉर्म -->
             <div class="container" style="border-left: 4px solid #d97706;">
-                <h3 style="margin-top:0; color:#b45309;">📝 घरखर्च, बचत, उधारी किंवा फंड दुरुस्ती नोंदवा</h3>
+                <h3 style="margin-top:0; color:#b45309;">📝 दुकान खर्च, घरखर्च, बचत, उधारी किंवा फंड दुरुस्ती नोंदवा</h3>
                 
-                <!-- NEW: तारीख व वेळ बॉक्स (जुन्या एन्ट्रीसाठी) -->
+                <!-- तारीख व वेळ बॉक्स (जुन्या एन्ट्रीसाठी) -->
                 <div style="background:#fffbeb; padding:8px 12px; border-radius:6px; border:1px dashed #fcd34d; margin-bottom:12px; display:inline-block;">
                     <label style="color:#b45309; margin-bottom:4px;">🕒 तारीख व वेळ (जुनी एन्ट्री असल्यास बदला)</label>
                     <input type="datetime-local" id="fTxnDate" style="border-color:#fcd34d;">
@@ -554,6 +554,7 @@
                             <option value="Udhari">🤝 उधारी / मदत दिली (मदत फंडातून)</option>
                             <option value="Ghar">🏠 घरखर्च केला (घरखर्च फंडातून)</option>
                             <option value="Bachat">💎 बचतीतून काढले (बचत फंडातून)</option>
+                            <option value="DukanExp" style="color:#dc2626; font-weight:bold;">🏪 दुकान खर्च केला (दुकान फंडातून वजा)</option>
                             <option value="DukanAdj" style="color:#2563eb; font-weight:bold;">⚙️ दुकान फंड दुरुस्ती (+ जमा / मायनस दुरुस्त करण्यासाठी)</option>
                         </select>
                     </div>
@@ -579,7 +580,7 @@
                             <option value="None">कोणत्याही खात्यातून नाही (फक्त फंड)</option>
                         </select>
                     </div>
-                    <div class="form-group"><label>नाव / कारण *</label><input type="text" id="fTxnName" placeholder="उदा. रमेश पाटील, किराणा इ."></div>
+                    <div class="form-group"><label>नाव / कारण *</label><input type="text" id="fTxnName" placeholder="उदा. भाडं, रमेश पाटील, किराणा इ."></div>
                     <div class="form-group"><label>रक्कम (₹) *</label><input type="number" id="fTxnAmt" placeholder="रक्कम"></div>
                 </div>
                 <button class="save-btn" id="saveFundBtn" style="background:#d97706;" onclick="saveFundTransaction()">💾 नोंद सेव्ह करा</button>
@@ -598,7 +599,7 @@
 
             <!-- फंड व्यवहारांचा पूर्ण इतिहास -->
             <div class="container" style="border-left: 4px solid #475569;">
-                <h3 style="margin-top:0; color:#334155;">📜 फंड व्यवहारांचा इतिहास (बचत / घरखर्च / उधारी / दुरुस्ती)</h3>
+                <h3 style="margin-top:0; color:#334155;">📜 फंड व्यवहारांचा इतिहास (दुकान / बचत / घरखर्च / उधारी / दुरुस्ती)</h3>
                 <div class="table-responsive" style="box-shadow:none; border:none; margin-bottom:0;">
                     <table style="min-width:650px;">
                         <thead><tr><th>तारीख</th><th>प्रकार</th><th>नाव / कारण</th><th>खाते (दिले / परत)</th><th>रक्कम (₹)</th><th class="no-print">कृती</th></tr></thead>
@@ -1402,11 +1403,11 @@
                 if(comm > 0) cBal += comm;
             });
 
-            // फंड व्यवहारांचा (घरखर्च / बचत / उधारी दिले व परत मिळाले) थेट कॅश/बँक बॅलन्सवर परिणाम
+            // फंड व्यवहारांचा (दुकान खर्च / घरखर्च / बचत / उधारी दिले व परत मिळाले) थेट कॅश/बँक बॅलन्सवर परिणाम
             allFundTxns.forEach(ft => {
                 let amt = parseFloat(ft.amount) || 0;
                 if(amt <= 0) return;
-                if(ft.type === "Ghar" || ft.type === "Bachat" || ft.type === "Udhari") {
+                if(ft.type === "Ghar" || ft.type === "Bachat" || ft.type === "Udhari" || ft.type === "DukanExp") {
                     if(ft.paymentSource && ft.paymentSource !== "None") {
                         applyAccDelta(ft.paymentSource, -amt);
                     }
@@ -1498,7 +1499,7 @@
                         id: ft.id,
                         source: "fund",
                         typeLabel: getFundTypeLabel(ft.type),
-                        color: ft.type === "DukanAdj" ? "#2563eb" : "#7c3aed",
+                        color: ft.type === "DukanAdj" ? "#2563eb" : (ft.type === "DukanExp" ? "#dc2626" : "#7c3aed"),
                         name: (ft.name || "-") + srcInfo + retInfo,
                         amount: Number(ft.amount) || 0,
                         isPositive: ft.type === "DukanAdj",
@@ -1555,6 +1556,7 @@
             if(type === "Udhari") return "🤝 उधारी / मदत";
             if(type === "Ghar") return "🏠 घरखर्च फंड";
             if(type === "Bachat") return "💎 बचत फंड";
+            if(type === "DukanExp") return "🏪 दुकान खर्च (वजा)";
             if(type === "DukanAdj") return "⚙️ दुकान फंड दुरुस्ती";
             return type;
         }
@@ -1740,6 +1742,7 @@
         // ================= FUND & UDHARI MANAGER LOGIC =================
         let lastDailyIncMap = {};
         let lastTotalShopExp = 0;
+        const DAILY_DUKAN_FIXED = 1000; // रोजचा फिक्स दुकान खर्च
         const MADAT_CAP = 3000;
 
         function loadFundTransactions() {
@@ -1847,36 +1850,33 @@
 
             let dukan = 0, ghar = 0, bachat = 0, madat = 0;
 
-            // १. प्रत्येक दिवसाच्या कमाईनुसार ऑटोमॅटिक विभागणी
+            // १. प्रत्येक दिवसाच्या कमाईनुसार ऑटोमॅटिक विभागणी (पहिले ₹१,००० दुकान खर्चासाठी)
             let days = Object.values(lastDailyIncMap).sort((a, b) => a.dateObj - b.dateObj);
             days.forEach(day => {
                 let inc = day.income || 0;
                 if(inc <= 0) return;
 
-                if(inc <= 500) {
+                if(inc <= DAILY_DUKAN_FIXED) {
                     dukan += inc;
                 } else {
-                    dukan += 500;
-                    let rem = inc - 500;
-                    if(inc < 1000) {
-                        ghar += rem;
-                    } else {
-                        let gShare = Math.round(rem * 0.65);
-                        let mShare = Math.round(rem * 0.10);
-                        let bShare = rem - gShare - mShare;
+                    dukan += DAILY_DUKAN_FIXED;
+                    let rem = inc - DAILY_DUKAN_FIXED;
 
-                        ghar += gShare;
-                        // ₹3000 मर्यादा (Auto-Cap)
-                        if(madat >= MADAT_CAP) {
-                            bachat += (bShare + mShare);
-                        } else if(madat + mShare > MADAT_CAP) {
-                            let space = MADAT_CAP - madat;
-                            madat += space;
-                            bachat += (bShare + (mShare - space));
-                        } else {
-                            madat += mShare;
-                            bachat += bShare;
-                        }
+                    let gShare = Math.round(rem * 0.65);
+                    let mShare = Math.round(rem * 0.10);
+                    let bShare = rem - gShare - mShare;
+
+                    ghar += gShare;
+                    // ₹3000 मर्यादा (Auto-Cap)
+                    if(madat >= MADAT_CAP) {
+                        bachat += (bShare + mShare);
+                    } else if(madat + mShare > MADAT_CAP) {
+                        let space = MADAT_CAP - madat;
+                        madat += space;
+                        bachat += (bShare + (mShare - space));
+                    } else {
+                        madat += mShare;
+                        bachat += bShare;
                     }
                 }
             });
@@ -1884,7 +1884,7 @@
             // २. दुकानाचा खर्च (सध्याच्या Shop Expense मधून आपोआप वजा)
             dukan -= lastTotalShopExp;
 
-            // ३. घरखर्च, बचत खर्च, उधारी, दुरुस्ती व इतिहास रेंडर करा
+            // ३. घरखर्च, बचत खर्च, दुकान खर्च, उधारी, दुरुस्ती व इतिहास रेंडर करा
             const uBody = document.getElementById('pendingUdhariBody');
             const hBody = document.getElementById('fundHistoryBody');
             if(uBody) uBody.innerHTML = "";
@@ -1899,6 +1899,7 @@
 
                 if(t.type === "Ghar") ghar -= amt;
                 else if(t.type === "Bachat") bachat -= amt;
+                else if(t.type === "DukanExp") dukan -= amt;
                 else if(t.type === "DukanAdj") dukan += amt;
                 else if(t.type === "Udhari") {
                     if(t.timestamp) {
