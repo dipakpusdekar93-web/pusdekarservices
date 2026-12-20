@@ -540,6 +540,13 @@
             <!-- घरखर्च / बचत खर्च / उधारी / दुरुस्ती नोंद फॉर्म -->
             <div class="container" style="border-left: 4px solid #d97706;">
                 <h3 style="margin-top:0; color:#b45309;">📝 घरखर्च, बचत, उधारी किंवा फंड दुरुस्ती नोंदवा</h3>
+                
+                <!-- NEW: तारीख व वेळ बॉक्स (जुन्या एन्ट्रीसाठी) -->
+                <div style="background:#fffbeb; padding:8px 12px; border-radius:6px; border:1px dashed #fcd34d; margin-bottom:12px; display:inline-block;">
+                    <label style="color:#b45309; margin-bottom:4px;">🕒 तारीख व वेळ (जुनी एन्ट्री असल्यास बदला)</label>
+                    <input type="datetime-local" id="fTxnDate" style="border-color:#fcd34d;">
+                </div>
+
                 <div class="form-row">
                     <div class="form-group">
                         <label>व्यवहाराचा प्रकार *</label>
@@ -1749,6 +1756,7 @@
             const source = document.getElementById('fTxnSource').value || "Cash";
             const name = document.getElementById('fTxnName').value.trim();
             const amt = parseFloat(document.getElementById('fTxnAmt').value) || 0;
+            const customDateVal = document.getElementById('fTxnDate').value;
             const btn = document.getElementById('saveFundBtn');
             if(!name || amt <= 0) return alert("⚠️ नाव/कारण आणि रक्कम भरणे आवश्यक आहे!");
 
@@ -1761,29 +1769,35 @@
             }
 
             if(editFundTxnId) {
-                db.collection("fundTransactions").doc(editFundTxnId).update({
+                let updateObj = {
                     type: type,
                     paymentSource: source,
                     name: name,
                     amount: amt
-                }).then(() => {
+                };
+                if(customDateVal) updateObj.timestamp = firebase.firestore.Timestamp.fromDate(new Date(customDateVal));
+                
+                db.collection("fundTransactions").doc(editFundTxnId).update(updateObj).then(() => {
                     editFundTxnId = null;
                     btn.innerText = "💾 नोंद सेव्ह करा";
                     document.getElementById('fTxnName').value = "";
                     document.getElementById('fTxnAmt').value = "";
+                    document.getElementById('fTxnDate').value = "";
                     alert("फंड नोंद अपडेट झाली!");
                 });
             } else {
+                let ts = customDateVal ? firebase.firestore.Timestamp.fromDate(new Date(customDateVal)) : firebase.firestore.FieldValue.serverTimestamp();
                 db.collection("fundTransactions").add({
                     type: type,
                     paymentSource: source,
                     name: name,
                     amount: amt,
                     status: type === "Udhari" ? "Pending" : "Done",
-                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                    timestamp: ts
                 }).then(() => {
                     document.getElementById('fTxnName').value = "";
                     document.getElementById('fTxnAmt').value = "";
+                    document.getElementById('fTxnDate').value = "";
                     alert("नोंद सेव्ह झाली!");
                 });
             }
@@ -1796,6 +1810,13 @@
             document.getElementById('fTxnSource').value = t.paymentSource || "Cash";
             document.getElementById('fTxnName').value = t.name;
             document.getElementById('fTxnAmt').value = t.amount;
+            if(t.timestamp) {
+                let dt = t.timestamp.toDate();
+                let localIso = new Date(dt.getTime() - (dt.getTimezoneOffset() * 60000)).toISOString().slice(0, 16);
+                document.getElementById('fTxnDate').value = localIso;
+            } else {
+                document.getElementById('fTxnDate').value = "";
+            }
             editFundTxnId = id;
             document.getElementById('saveFundBtn').innerText = "🔄 नोंद अपडेट करा";
             switchTab('funds');
