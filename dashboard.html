@@ -425,20 +425,42 @@
                 </div>
             </div>
             
-            <!-- Date-wise Daily Income -->
-            <div class="container" style="border-left: 4px solid #10b981; margin-bottom:15px;">
-                <h3 style="color: #047857; margin-top:0;">📅 तारखेनुसार रोजची कमाई (Daily Income)</h3>
-                <div class="table-responsive" style="max-height: 250px; overflow-y: auto; box-shadow:none; border:none; margin-bottom:0;">
-                    <table style="width: 100%; font-size: 12px; min-width:unset;">
-                        <thead style="position: sticky; top: 0; z-index: 1;"><tr><th>तारीख</th><th style="text-align:right;">त्या दिवशीची एकूण कमाई (₹)</th></tr></thead>
-                        <tbody id="monDailyIncBody"></tbody>
-                    </table>
+            <!-- Date-wise Daily Income, Shop Expense & Udhari -->
+            <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 15px;">
+                <div class="container" style="flex: 1; min-width: 280px; border-left: 4px solid #10b981; margin-bottom:0;">
+                    <h3 style="color: #047857; margin-top:0;">📅 तारखेनुसार रोजची कमाई</h3>
+                    <div class="table-responsive" style="max-height: 250px; overflow-y: auto; box-shadow:none; border:none; margin-bottom:0;">
+                        <table style="width: 100%; font-size: 12px; min-width:unset;">
+                            <thead style="position: sticky; top: 0; z-index: 1;"><tr><th>तारीख</th><th style="text-align:right;">कमाई (₹)</th></tr></thead>
+                            <tbody id="monDailyIncBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="container" style="flex: 1; min-width: 280px; border-left: 4px solid #dc2626; margin-bottom:0;">
+                    <h3 style="color: #dc2626; margin-top:0;">💸 तारखेनुसार दुकानाचा खर्च</h3>
+                    <div class="table-responsive" style="max-height: 250px; overflow-y: auto; box-shadow:none; border:none; margin-bottom:0;">
+                        <table style="width: 100%; font-size: 12px; min-width:unset;">
+                            <thead style="position: sticky; top: 0; z-index: 1;"><tr><th>तारीख</th><th style="text-align:right;">दुकानाचा खर्च (₹)</th></tr></thead>
+                            <tbody id="monDailyExpBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="container" style="flex: 1; min-width: 280px; border-left: 4px solid #d97706; margin-bottom:0;">
+                    <h3 style="color: #b45309; margin-top:0;">🤝 तारखेनुसार उधारी / मदत</h3>
+                    <div class="table-responsive" style="max-height: 250px; overflow-y: auto; box-shadow:none; border:none; margin-bottom:0;">
+                        <table style="width: 100%; font-size: 12px; min-width:unset;">
+                            <thead style="position: sticky; top: 0; z-index: 1;"><tr><th>तारीख</th><th style="text-align:right;">उधारी (₹)</th></tr></thead>
+                            <tbody id="monDailyUdhariBody"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
-            <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 15px;">
                 <!-- Service Performance -->
-                <div class="container" style="flex: 1; min-width: 300px; border-left: 4px solid #8b5cf6;">
+                <div class="container" style="flex: 1; min-width: 300px; border-left: 4px solid #8b5cf6; margin-bottom:0;">
                     <h3 style="color: #8b5cf6; margin-top:0;">📊 कोणती सर्व्हिस किती चालली? (Top 10)</h3>
                     <div class="table-responsive" style="box-shadow:none; border:none; margin-bottom:0;">
                         <table style="width: 100%; font-size: 12px; min-width:unset;">
@@ -449,7 +471,7 @@
                 </div>
 
                 <!-- Top Customers -->
-                <div class="container" style="flex: 1; min-width: 300px; border-left: 4px solid #f59e0b;">
+                <div class="container" style="flex: 1; min-width: 300px; border-left: 4px solid #f59e0b; margin-bottom:0;">
                     <h3 style="color: #d97706; margin-top:0;">🏆 टॉप ग्राहक (वारंवार येणारे)</h3>
                     <div class="table-responsive" style="box-shadow:none; border:none; margin-bottom:0;">
                         <table style="width: 100%; font-size: 12px; min-width:unset;">
@@ -459,6 +481,34 @@
                     </div>
                 </div>
             </div>
+
+            <!-- NEW: जुने दुकान खर्च, उधारी व फंड व्यवहार व्यवस्थापन (Edit / Delete) -->
+            <div class="container" style="border-left: 4px solid #0f172a;">
+                <h3 style="color: #0f172a; margin-top:0;">🛠️ जुने दुकान खर्च, उधारी व फंड व्यवहार व्यवस्थापन (Edit / Delete)</h3>
+                <div class="form-row" style="margin-bottom: 12px;">
+                    <div class="form-group" style="max-width: 200px;">
+                        <label>प्रकार निवडा:</label>
+                        <select id="monMgmtTypeFilter" onchange="renderMonitoringMgmtTable()">
+                            <option value="All">सर्व (खर्च + उधारी + फंड)</option>
+                            <option value="ShopExpense">💸 फक्त दुकानाचा खर्च</option>
+                            <option value="OldUdhari">📌 जुनी उधारी (Udhar)</option>
+                            <option value="FundTxns">💰 फंड व्यवहार (घर/बचत/मदत)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="max-width: 150px;"><label>कुठून (From):</label><input type="date" id="monMgmtFrom" onchange="renderMonitoringMgmtTable()"></div>
+                    <div class="form-group" style="max-width: 150px;"><label>कुठपर्यंत (To):</label><input type="date" id="monMgmtTo" onchange="renderMonitoringMgmtTable()"></div>
+                    <div class="form-group"><label>🔍 शोधा:</label><input type="text" id="monMgmtSearch" placeholder="नाव, कारण किंवा रक्कम शोधा..." oninput="renderMonitoringMgmtTable()"></div>
+                </div>
+                <div class="table-responsive" style="max-height: 380px; overflow-y: auto; box-shadow:none; border:1px solid #e2e8f0; margin-bottom:0;">
+                    <table style="width: 100%; font-size: 12px; min-width: 650px;">
+                        <thead style="position: sticky; top: 0; z-index: 1;">
+                            <tr><th>तारीख/वेळ</th><th>प्रकार</th><th>नाव / कारण</th><th>रक्कम (₹)</th><th class="no-print">कृती</th></tr>
+                        </thead>
+                        <tbody id="monMgmtTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
         </div>
 
         <!-- ================= VIEW 1.8: FUND & UDHARI MANAGER ================= -->
@@ -487,9 +537,9 @@
                 </div>
             </div>
 
-            <!-- घरखर्च / बचत खर्च / उधारी नोंद फॉर्म -->
+            <!-- घरखर्च / बचत खर्च / उधारी / दुरुस्ती नोंद फॉर्म -->
             <div class="container" style="border-left: 4px solid #d97706;">
-                <h3 style="margin-top:0; color:#b45309;">📝 घरखर्च किंवा उधारी नोंदवा</h3>
+                <h3 style="margin-top:0; color:#b45309;">📝 घरखर्च, बचत, उधारी किंवा फंड दुरुस्ती नोंदवा</h3>
                 <div class="form-row">
                     <div class="form-group">
                         <label>व्यवहाराचा प्रकार *</label>
@@ -497,12 +547,13 @@
                             <option value="Udhari">🤝 उधारी / मदत दिली (मदत फंडातून)</option>
                             <option value="Ghar">🏠 घरखर्च केला (घरखर्च फंडातून)</option>
                             <option value="Bachat">💎 बचतीतून काढले (बचत फंडातून)</option>
+                            <option value="DukanAdj" style="color:#2563eb; font-weight:bold;">⚙️ दुकान फंड दुरुस्ती (+ जमा / मायनस दुरुस्त करण्यासाठी)</option>
                         </select>
                     </div>
-                    <div class="form-group"><label>नाव / कारण *</label><input type="text" id="fTxnName" placeholder="उदा. रमेश पाटील किंवा किराणा"></div>
+                    <div class="form-group"><label>नाव / कारण *</label><input type="text" id="fTxnName" placeholder="उदा. रमेश पाटील, किराणा किंवा जुना बॅलन्स दुरुस्ती"></div>
                     <div class="form-group"><label>रक्कम (₹) *</label><input type="number" id="fTxnAmt" placeholder="रक्कम"></div>
                 </div>
-                <button class="save-btn" style="background:#d97706;" onclick="saveFundTransaction()">💾 नोंद सेव्ह करा</button>
+                <button class="save-btn" id="saveFundBtn" style="background:#d97706;" onclick="saveFundTransaction()">💾 नोंद सेव्ह करा</button>
             </div>
 
             <!-- येणे बाकी (उधारी यादी) -->
@@ -512,6 +563,17 @@
                     <table style="min-width:unset;">
                         <thead><tr><th>तारीख</th><th>व्यक्तीचे नाव</th><th>रक्कम (₹)</th><th>कृती</th></tr></thead>
                         <tbody id="pendingUdhariBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- फंड व्यवहारांचा पूर्ण इतिहास -->
+            <div class="container" style="border-left: 4px solid #475569;">
+                <h3 style="margin-top:0; color:#334155;">📜 फंड व्यवहारांचा इतिहास (बचत / घरखर्च / उधारी / दुरुस्ती)</h3>
+                <div class="table-responsive" style="box-shadow:none; border:none; margin-bottom:0;">
+                    <table style="min-width:unset;">
+                        <thead><tr><th>तारीख</th><th>प्रकार</th><th>नाव / कारण</th><th>रक्कम (₹)</th><th class="no-print">कृती</th></tr></thead>
+                        <tbody id="fundHistoryBody"></tbody>
                     </table>
                 </div>
             </div>
@@ -569,6 +631,7 @@
                     <label>कोणते स्टेटमेंट पाहिजे?</label>
                     <select id="walletFilter" onchange="filterData()">
                         <option value="All">सर्व स्टेटमेंट (All)</option>
+                        <option value="Funds" style="font-weight:bold; color:#d97706;">💰 फंड व्यवहार (Funds)</option>
                         <option value="Cash">Cash in Hand</option>
                         <option value="Fino1">Fino Dipak</option>
                         <option value="Fino2">Fino Pallavi</option>
@@ -689,7 +752,8 @@
         firebase.initializeApp(firebaseConfig); const db = firebase.firestore(); 
 
         let allTransactions = []; let allCustomers = []; let allBankDeps = []; let allQuickLinks = [];
-        let editLinkId = null, editEntryId = null;
+        let allFundTxns = [];
+        let editLinkId = null, editEntryId = null, editFundTxnId = null;
         let isSavingGeneral = false, isSavingDep = false, isSavingCust = false, isSavingLink = false;
 
         const qlBorderColors = ['#2563eb', '#059669', '#d97706', '#8b5cf6', '#ec4899', '#0ea5e9', '#dc2626', '#4f46e5'];
@@ -1104,7 +1168,7 @@
         function renderMonitoring(dataList) {
             let tInc = 0, mInc = 0, totalInc = 0;
             let tExp = 0, mExp = 0, totalExp = 0;
-            let svcMap = {}; let custMap = {}; let dailyIncMap = {};
+            let svcMap = {}; let custMap = {}; let dailyIncMap = {}; let dailyExpMap = {};
             
             const now = new Date();
             const currM = now.getMonth();
@@ -1124,10 +1188,17 @@
                 let isToday = false, isThisMonth = false;
                 if(d.timestamp) {
                     let dt = d.timestamp.toDate();
-                    
                     let dateStr = dt.toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'});
-                    if(!dailyIncMap[dateStr]) dailyIncMap[dateStr] = { dateObj: dt, income: 0 };
-                    dailyIncMap[dateStr].income += incomeToAdd;
+                    
+                    if(incomeToAdd > 0) {
+                        if(!dailyIncMap[dateStr]) dailyIncMap[dateStr] = { dateObj: dt, income: 0 };
+                        dailyIncMap[dateStr].income += incomeToAdd;
+                    }
+
+                    if(svc === "Shop Expense") {
+                        if(!dailyExpMap[dateStr]) dailyExpMap[dateStr] = { dateObj: dt, expense: 0 };
+                        dailyExpMap[dateStr].expense += amt;
+                    }
 
                     if(dt.getDate() === currD && dt.getMonth() === currM && dt.getFullYear() === currY) isToday = true;
                     if(dt.getMonth() === currM && dt.getFullYear() === currY) isThisMonth = true;
@@ -1164,9 +1235,9 @@
             let elMonthExp = document.getElementById('monMonthExp'); if(elMonthExp) elMonthExp.innerText = "₹ " + mExp;
             let elTotalExp = document.getElementById('monTotalExp'); if(elTotalExp) elTotalExp.innerText = "₹ " + totalExp;
 
+            // तारखेनुसार कमाई
             let dailyArr = Object.keys(dailyIncMap).map(k => ({ dateStr: k, ...dailyIncMap[k] }));
             dailyArr.sort((a,b) => b.dateObj - a.dateObj);
-
             let dBody = document.getElementById('monDailyIncBody'); 
             if(dBody) {
                 dBody.innerHTML = "";
@@ -1174,6 +1245,18 @@
                     dBody.innerHTML += `<tr><td><b>${d.dateStr}</b></td><td style="text-align:right; color:var(--success); font-weight:bold; font-size:14px;">₹ ${d.income}</td></tr>`;
                 });
                 if(dailyArr.length === 0) dBody.innerHTML = "<tr><td colspan='2' style='text-align:center;'>कोणतीही नोंद नाही</td></tr>";
+            }
+
+            // तारखेनुसार दुकानाचा खर्च
+            let dailyExpArr = Object.keys(dailyExpMap).map(k => ({ dateStr: k, ...dailyExpMap[k] }));
+            dailyExpArr.sort((a,b) => b.dateObj - a.dateObj);
+            let eBody = document.getElementById('monDailyExpBody');
+            if(eBody) {
+                eBody.innerHTML = "";
+                dailyExpArr.forEach(d => {
+                    eBody.innerHTML += `<tr><td><b>${d.dateStr}</b></td><td style="text-align:right; color:var(--danger); font-weight:bold; font-size:14px;">₹ ${d.expense}</td></tr>`;
+                });
+                if(dailyExpArr.length === 0) eBody.innerHTML = "<tr><td colspan='2' style='text-align:center;'>कोणतीही नोंद नाही</td></tr>";
             }
 
             let svcArr = Object.keys(svcMap).map(k => ({ name: k, ...svcMap[k] }));
@@ -1293,51 +1376,195 @@
             let overallEl = document.getElementById('monTotalOverallBalance');
             if(overallEl) overallEl.innerText = "₹ " + overall;
 
-            // फंड ऑटो-अपडेट करा
+            // फंड ऑटो-अपडेट करा व मॅनेजमेंट टेबल रेंडर करा
             calculateAndRenderFunds(dailyIncMap, totalExp);
+            renderMonitoringMgmtTable();
+        }
+
+        // NEW: बिझनेस मॉनिटरिंगमध्ये जुने दुकान खर्च, उधारी व फंड व्यवहार टेबल
+        function renderMonitoringMgmtTable() {
+            const tbody = document.getElementById('monMgmtTableBody');
+            if(!tbody) return;
+
+            const typeFilter = document.getElementById('monMgmtTypeFilter').value;
+            const fromVal = document.getElementById('monMgmtFrom').value;
+            const toVal = document.getElementById('monMgmtTo').value;
+            const searchQ = document.getElementById('monMgmtSearch').value.toLowerCase().trim();
+
+            let items = [];
+
+            // १. जुने दुकानाचे खर्च आणि जुनी उधारी (transactions मधून)
+            allTransactions.forEach(t => {
+                if(t.service === "Shop Expense") {
+                    if(typeFilter === "All" || typeFilter === "ShopExpense") {
+                        items.push({
+                            id: t.id,
+                            source: "main",
+                            typeLabel: "💸 दुकानाचा खर्च",
+                            color: "#dc2626",
+                            name: `${t.details || "-"} (${t.purpose || t.expenseSource || "-"})`,
+                            amount: Number(t.amount) || 0,
+                            isPositive: false,
+                            timestamp: t.timestamp
+                        });
+                    }
+                } else if(t.payStatus === "Udhar") {
+                    if(typeFilter === "All" || typeFilter === "OldUdhari") {
+                        items.push({
+                            id: t.id,
+                            source: "main",
+                            typeLabel: "📌 जुनी उधारी (Udhar)",
+                            color: "#b45309",
+                            name: `${t.details || "-"} (${t.service || "-"})`,
+                            amount: Number(t.amount) || 0,
+                            isPositive: false,
+                            timestamp: t.timestamp
+                        });
+                    }
+                }
+            });
+
+            // २. सर्व फंड व्यवहार (fundTransactions मधून)
+            if(typeFilter === "All" || typeFilter === "FundTxns") {
+                allFundTxns.forEach(ft => {
+                    let statusTxt = (ft.type === "Udhari" && ft.status === "Returned") ? " (परत मिळाले)" : "";
+                    items.push({
+                        id: ft.id,
+                        source: "fund",
+                        typeLabel: getFundTypeLabel(ft.type),
+                        color: ft.type === "DukanAdj" ? "#2563eb" : "#7c3aed",
+                        name: (ft.name || "-") + statusTxt,
+                        amount: Number(ft.amount) || 0,
+                        isPositive: ft.type === "DukanAdj",
+                        timestamp: ft.timestamp
+                    });
+                });
+            }
+
+            // तारीख फिल्टर
+            if(fromVal) {
+                const fDate = new Date(fromVal); fDate.setHours(0,0,0,0);
+                items = items.filter(i => i.timestamp && i.timestamp.toDate() >= fDate);
+            }
+            if(toVal) {
+                const tDate = new Date(toVal); tDate.setHours(23,59,59,999);
+                items = items.filter(i => i.timestamp && i.timestamp.toDate() <= tDate);
+            }
+
+            // सर्च फिल्टर
+            if(searchQ) {
+                items = items.filter(i => 
+                    i.name.toLowerCase().includes(searchQ) || 
+                    i.typeLabel.toLowerCase().includes(searchQ) || 
+                    i.amount.toString().includes(searchQ)
+                );
+            }
+
+            // नवीनतम आधी दाखवा
+            items.sort((a, b) => (b.timestamp ? b.timestamp.toMillis() : 0) - (a.timestamp ? a.timestamp.toMillis() : 0));
+
+            tbody.innerHTML = "";
+            if(items.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b;">कोणतीही नोंद आढळली नाही.</td></tr>`;
+                return;
+            }
+
+            items.forEach(i => {
+                let dtStr = i.timestamp ? i.timestamp.toDate().toLocaleString('en-IN', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}) : "-";
+                let amtHtml = i.isPositive ? `<span class="text-green">+ ₹ ${i.amount}</span>` : `<span class="text-red">- ₹ ${i.amount}</span>`;
+                let actionsHtml = i.source === "main"
+                    ? `<button class="edit-btn" onclick="editTxn('${i.id}')">✏️ Edit</button><button class="delete-btn" onclick="deleteEntry('${i.id}')">❌</button>`
+                    : `<button class="edit-btn" onclick="editFundTxn('${i.id}')">✏️ Edit</button><button class="delete-btn" onclick="deleteFundTxn('${i.id}')">❌</button>`;
+
+                tbody.innerHTML += `<tr>
+                    <td>${dtStr}</td>
+                    <td><b style="color:${i.color};">${i.typeLabel}</b></td>
+                    <td><b>${i.name}</b></td>
+                    <td>${amtHtml}</td>
+                    <td class="no-print">${actionsHtml}</td>
+                </tr>`;
+            });
+        }
+
+        function getFundTypeLabel(type) {
+            if(type === "Udhari") return "🤝 उधारी / मदत";
+            if(type === "Ghar") return "🏠 घरखर्च फंड";
+            if(type === "Bachat") return "💎 बचत फंड";
+            if(type === "DukanAdj") return "⚙️ दुकान फंड दुरुस्ती";
+            return type;
         }
 
         function filterData() {
             const f = document.getElementById('fromDate').value; const t = document.getElementById('toDate').value; const searchQ = document.getElementById('stmtSearch').value.toLowerCase().trim();
             const sel = document.getElementById('walletFilter').value;
             
-            let filtered = allTransactions.filter(item => {
-                if(item.category === "Mahaonline" || item.payStatus === "Udhar") return false;
-                
-                let match = true;
-                
-                if(sel !== "All") {
-                    let bSrc = item.bankSource || "-"; let eSrc = item.expenseSource || "-"; let svc = item.service || "-";
-                    
-                    if (item.category === "Adjustment") {
-                        match = (bSrc === sel);
-                    } else if (svc === "Internal Transfer") {
-                        match = (bSrc === sel || eSrc === sel);
-                    } else if (sel === "Cash") {
-                        if (svc.includes("Cash Deposit") || svc === "Money Transfer" || svc === "Self Bank Withdrawal" || (svc === "Other Services" && bSrc === "Cash")) match = true;
-                        else if (svc.includes("Payment Bank") || svc.includes("Payworld Services") || svc.includes("Paynearby Services") || svc.includes("Pay1 Services") || svc === "UPI Cash Given" || svc === "Self Bank Deposit" || (svc === "Shop Expense" && eSrc === "Cash")) match = true;
-                        else match = (bSrc === "Cash");
-                    } else if (sel === "Mahapower") {
-                        match = (bSrc === "Mahapower" || eSrc === "Mahapower");
-                    } else if (sel === "Fino1" || sel === "Fino2" || sel === "Payworld" || sel === "Paynearby" || sel === "Pay1") {
-                        if (svc.includes("Payment Bank") || (svc.includes("Services") && svc !== "Other Services")) match = svc.includes(sel) || svc.includes(sel.replace('Fino1','Fino Dipak').replace('Fino2','Fino Pallavi'));
-                        else if (svc.includes("Cash Deposit") || (svc === "Shop Expense" && eSrc === sel) || (svc === "Other Services" && bSrc === sel)) match = true;
-                        else match = false;
-                    } else {
-                        match = (bSrc === sel || eSrc === sel);
+            let combinedList = [];
+
+            // १. मुख्य व्यवहार (जर फक्त Funds फिल्टर निवडला नसेल तर)
+            if(sel !== "Funds") {
+                let filteredMain = allTransactions.filter(item => {
+                    if(item.category === "Mahaonline" || item.payStatus === "Udhar") return false;
+                    let match = true;
+                    if(sel !== "All") {
+                        let bSrc = item.bankSource || "-"; let eSrc = item.expenseSource || "-"; let svc = item.service || "-";
+                        if (item.category === "Adjustment") match = (bSrc === sel);
+                        else if (svc === "Internal Transfer") match = (bSrc === sel || eSrc === sel);
+                        else if (sel === "Cash") {
+                            if (svc.includes("Cash Deposit") || svc === "Money Transfer" || svc === "Self Bank Withdrawal" || (svc === "Other Services" && bSrc === "Cash")) match = true;
+                            else if (svc.includes("Payment Bank") || svc.includes("Payworld Services") || svc.includes("Paynearby Services") || svc.includes("Pay1 Services") || svc === "UPI Cash Given" || svc === "Self Bank Deposit" || (svc === "Shop Expense" && eSrc === "Cash")) match = true;
+                            else match = (bSrc === "Cash");
+                        } else if (sel === "Mahapower") match = (bSrc === "Mahapower" || eSrc === "Mahapower");
+                        else if (sel === "Fino1" || sel === "Fino2" || sel === "Payworld" || sel === "Paynearby" || sel === "Pay1") {
+                            if (svc.includes("Payment Bank") || (svc.includes("Services") && svc !== "Other Services")) match = svc.includes(sel) || svc.includes(sel.replace('Fino1','Fino Dipak').replace('Fino2','Fino Pallavi'));
+                            else if (svc.includes("Cash Deposit") || (svc === "Shop Expense" && eSrc === sel) || (svc === "Other Services" && bSrc === sel)) match = true;
+                            else match = false;
+                        } else match = (bSrc === sel || eSrc === sel);
                     }
-                }
-                
-                if(match && searchQ) {
+                    return match;
+                });
+                combinedList = combinedList.concat(filteredMain);
+            }
+
+            // २. फंड व्यवहार (All किंवा Funds निवडल्यावर स्टेटमेंटमध्ये दाखवा)
+            if(sel === "All" || sel === "Funds") {
+                let mappedFunds = allFundTxns.map(ft => ({
+                    id: ft.id,
+                    isFundTxn: true,
+                    fundType: ft.type,
+                    fundStatus: ft.status,
+                    service: getFundTypeLabel(ft.type),
+                    details: ft.name,
+                    mobile: "-",
+                    idProof: "-",
+                    purpose: ft.type === "Udhari" ? (ft.status === "Returned" ? "परत मिळाले (Returned)" : "येणे बाकी (Pending)") : "फंड व्यवहार",
+                    narration: "-",
+                    amount: ft.amount,
+                    commission: 0,
+                    timestamp: ft.timestamp
+                }));
+                combinedList = combinedList.concat(mappedFunds);
+            }
+
+            // सर्च फिल्टर
+            if(searchQ) {
+                combinedList = combinedList.filter(item => {
                     let amtStr = (item.amount || 0).toString(); let detStr = (item.details || "").toLowerCase(); let svcStr = (item.service || "").toLowerCase();
-                    if (!amtStr.includes(searchQ) && !detStr.includes(searchQ) && !svcStr.includes(searchQ)) match = false;
-                }
-                
-                return match;
-            });
+                    return amtStr.includes(searchQ) || detStr.includes(searchQ) || svcStr.includes(searchQ);
+                });
+            }
             
-            if(f && t) { const fromDate = new Date(f); fromDate.setHours(0,0,0,0); const toDate = new Date(t); toDate.setHours(23,59,59,999); filtered = filtered.filter(item => { if(!item.timestamp) return false; const d = item.timestamp.toDate(); return d >= fromDate && d <= toDate; }); }
-            renderStatementTable(filtered);
+            // तारीख फिल्टर
+            if(f && t) {
+                const fromDate = new Date(f); fromDate.setHours(0,0,0,0);
+                const toDate = new Date(t); toDate.setHours(23,59,59,999);
+                combinedList = combinedList.filter(item => {
+                    if(!item.timestamp) return false;
+                    const d = item.timestamp.toDate();
+                    return d >= fromDate && d <= toDate;
+                });
+            }
+
+            renderStatementTable(combinedList);
         }
         
         function resetFilter() { 
@@ -1349,12 +1576,31 @@
             const table = document.getElementById("statementTableEntries"); table.innerHTML = ""; 
             const sel = document.getElementById('walletFilter').value;
             
-            dataList.sort((a,b) => b.timestamp - a.timestamp).forEach((data) => {
+            dataList.sort((a,b) => (b.timestamp ? b.timestamp.toMillis() : 0) - (a.timestamp ? a.timestamp.toMillis() : 0)).forEach((data) => {
                 let dtStr = data.timestamp ? data.timestamp.toDate().toLocaleString('en-IN', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}) : "-";
                 
+                // जर फंड व्यवहार असेल तर
+                if(data.isFundTxn) {
+                    let amtDisp = data.fundType === "DukanAdj" ? `<span class="text-green">+ ₹ ${data.amount}</span>` : `<span class="text-red">- ₹ ${data.amount}</span>`;
+                    table.innerHTML += `<tr style="background:#fffbeb;">
+                        <td>${dtStr}</td>
+                        <td><b style="color:#b45309;">${data.service}</b></td>
+                        <td><b>${data.details}</b></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>${data.purpose}</td>
+                        <td>${amtDisp}</td>
+                        <td>-</td>
+                        <td class="no-print">
+                            <button class="edit-btn" onclick="editFundTxn('${data.id}')">✏️ Edit</button>
+                            <button class="delete-btn" onclick="deleteFundTxn('${data.id}')">❌</button>
+                        </td>
+                    </tr>`;
+                    return;
+                }
+
                 let bSrc = data.bankSource || "-"; let eSrc = data.expenseSource || "-"; let svc = data.service || "-";
                 let svcDisp = svc; let amtDisp = `₹ ${data.amount}`;
-                
                 let hideWa = false;
 
                 if(data.category === "Adjustment") {
@@ -1375,7 +1621,7 @@
                 else if(svc.includes("Cash Deposit")) { amtDisp = `<span class="text-red">- ₹ ${data.amount}</span>`; } 
                 else { amtDisp = `<span class="text-green">+ ₹ ${data.amount}</span>`; }
                 
-                if(sel !== "All") {
+                if(sel !== "All" && sel !== "Funds") {
                     let imp = 0;
                     if(data.category === "Adjustment") {
                         imp = (eSrc === "Add") ? data.amount : -data.amount;
@@ -1410,7 +1656,6 @@
         function downloadExcel() { let csv = []; let rows = document.querySelectorAll("#reportTable tr"); for (let i = 0; i < rows.length; i++) { let row = []; let cols = rows[i].querySelectorAll("td, th"); for (let j = 0; j < cols.length; j++) { if(cols[j].classList.contains("no-print")) continue; let data = cols[j].innerText.replace(/(\r\n|\n|\r)/gm, " ").replace(/,/g, " "); row.push('"' + data + '"'); } csv.push(row.join(",")); } let csvFile = new Blob(["\uFEFF"+csv.join("\n")], {type: "text/csv;charset=utf-8;"}); let downloadLink = document.createElement("a"); downloadLink.download = "Pusdekar_Statement.csv"; downloadLink.href = window.URL.createObjectURL(csvFile); downloadLink.style.display = "none"; document.body.appendChild(downloadLink); downloadLink.click(); }
 
         // ================= FUND & UDHARI MANAGER LOGIC =================
-        let allFundTxns = [];
         let lastDailyIncMap = {};
         let lastTotalShopExp = 0;
         const MADAT_CAP = 3000;
@@ -1420,6 +1665,8 @@
                 allFundTxns = [];
                 snap.forEach(doc => allFundTxns.push({ id: doc.id, ...doc.data() }));
                 calculateAndRenderFunds(lastDailyIncMap, lastTotalShopExp);
+                filterData(); // स्टेटमेंटही अपडेट करा
+                renderMonitoringMgmtTable(); // बिझनेस मॉनिटरिंग टेबलही अपडेट करा
             });
         }
 
@@ -1427,27 +1674,60 @@
             const type = document.getElementById('fTxnType').value;
             const name = document.getElementById('fTxnName').value.trim();
             const amt = parseFloat(document.getElementById('fTxnAmt').value) || 0;
+            const btn = document.getElementById('saveFundBtn');
             if(!name || amt <= 0) return alert("⚠️ नाव/कारण आणि रक्कम भरणे आवश्यक आहे!");
 
-            // मदत फंडाची शिल्लक तपासा
-            if(type === "Udhari") {
+            // नवीन उधारीसाठी मदत फंडाची शिल्लक तपासा
+            if(type === "Udhari" && !editFundTxnId) {
                 let currentMadat = parseFloat(document.getElementById('fundMadatBal').innerText.replace('₹ ', '')) || 0;
                 if(amt > currentMadat) {
                     return alert(`⚠️ मदत फंडात फक्त ₹ ${currentMadat} शिल्लक आहेत! त्यापेक्षा जास्त उधारी देता येणार नाही.`);
                 }
             }
 
-            db.collection("fundTransactions").add({
-                type: type,
-                name: name,
-                amount: amt,
-                status: type === "Udhari" ? "Pending" : "Done",
-                timestamp: firebase.firestore.FieldValue.serverTimestamp()
-            }).then(() => {
-                document.getElementById('fTxnName').value = "";
-                document.getElementById('fTxnAmt').value = "";
-                alert("नोंद सेव्ह झाली!");
-            });
+            if(editFundTxnId) {
+                db.collection("fundTransactions").doc(editFundTxnId).update({
+                    type: type,
+                    name: name,
+                    amount: amt
+                }).then(() => {
+                    editFundTxnId = null;
+                    btn.innerText = "💾 नोंद सेव्ह करा";
+                    document.getElementById('fTxnName').value = "";
+                    document.getElementById('fTxnAmt').value = "";
+                    alert("फंड नोंद अपडेट झाली!");
+                });
+            } else {
+                db.collection("fundTransactions").add({
+                    type: type,
+                    name: name,
+                    amount: amt,
+                    status: type === "Udhari" ? "Pending" : "Done",
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                }).then(() => {
+                    document.getElementById('fTxnName').value = "";
+                    document.getElementById('fTxnAmt').value = "";
+                    alert("नोंद सेव्ह झाली!");
+                });
+            }
+        }
+
+        function editFundTxn(id) {
+            let t = allFundTxns.find(x => x.id === id);
+            if(!t) return;
+            document.getElementById('fTxnType').value = t.type;
+            document.getElementById('fTxnName').value = t.name;
+            document.getElementById('fTxnAmt').value = t.amount;
+            editFundTxnId = id;
+            document.getElementById('saveFundBtn').innerText = "🔄 नोंद अपडेट करा";
+            switchTab('funds');
+            window.scrollTo(0, 0);
+        }
+
+        function deleteFundTxn(id) {
+            if(confirm("ही फंड नोंद कायमची डिलीट करायची का?")) {
+                db.collection("fundTransactions").doc(id).delete();
+            }
         }
 
         function markUdhariReturned(id) {
@@ -1499,32 +1779,74 @@
             // २. दुकानाचा खर्च (सध्याच्या Shop Expense मधून आपोआप वजा)
             dukan -= lastTotalShopExp;
 
-            // ३. घरखर्च, बचत खर्च आणि उधारी वजा करा
+            // ३. घरखर्च, बचत खर्च, उधारी, दुरुस्ती व इतिहास रेंडर करा
             const uBody = document.getElementById('pendingUdhariBody');
+            const hBody = document.getElementById('fundHistoryBody');
             if(uBody) uBody.innerHTML = "";
+            if(hBody) hBody.innerHTML = "";
             let pendingCount = 0;
+            let dailyUdhariMap = {};
 
             allFundTxns.forEach(t => {
                 let amt = Number(t.amount) || 0;
+                let dtStr = t.timestamp ? t.timestamp.toDate().toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'}) : "-";
+
                 if(t.type === "Ghar") ghar -= amt;
                 else if(t.type === "Bachat") bachat -= amt;
-                else if(t.type === "Udhari" && t.status === "Pending") {
-                    madat -= amt;
-                    pendingCount++;
-                    if(uBody) {
-                        let dt = t.timestamp ? t.timestamp.toDate().toLocaleDateString('en-IN') : "-";
-                        uBody.innerHTML += `<tr>
-                            <td>${dt}</td>
-                            <td><b>${t.name}</b></td>
-                            <td class="text-red">₹ ${amt}</td>
-                            <td><button class="edit-btn" style="background:#dcfce7; color:#15803d; border-color:#86efac;" onclick="markUdhariReturned('${t.id}')">✔️ परत मिळाले</button></td>
-                        </tr>`;
+                else if(t.type === "DukanAdj") dukan += amt;
+                else if(t.type === "Udhari") {
+                    if(t.timestamp) {
+                        let dt = t.timestamp.toDate();
+                        if(!dailyUdhariMap[dtStr]) dailyUdhariMap[dtStr] = { dateObj: dt, amount: 0 };
+                        dailyUdhariMap[dtStr].amount += amt;
                     }
+                    if(t.status === "Pending") {
+                        madat -= amt;
+                        pendingCount++;
+                        if(uBody) {
+                            uBody.innerHTML += `<tr>
+                                <td>${dtStr}</td>
+                                <td><b>${t.name}</b></td>
+                                <td class="text-red">₹ ${amt}</td>
+                                <td><button class="edit-btn" style="background:#dcfce7; color:#15803d; border-color:#86efac;" onclick="markUdhariReturned('${t.id}')">✔️ परत मिळाले</button></td>
+                            </tr>`;
+                        }
+                    }
+                }
+
+                if(hBody) {
+                    let amtHtml = t.type === "DukanAdj" ? `<span class="text-green">+ ₹ ${amt}</span>` : `<span class="text-red">- ₹ ${amt}</span>`;
+                    let statusTag = (t.type === "Udhari" && t.status === "Returned") ? ` <small style="color:var(--success);">(परत मिळाले)</small>` : "";
+                    hBody.innerHTML += `<tr>
+                        <td>${dtStr}</td>
+                        <td><b>${getFundTypeLabel(t.type)}</b>${statusTag}</td>
+                        <td>${t.name}</td>
+                        <td>${amtHtml}</td>
+                        <td class="no-print">
+                            <button class="edit-btn" onclick="editFundTxn('${t.id}')">✏️ Edit</button>
+                            <button class="delete-btn" onclick="deleteFundTxn('${t.id}')">❌</button>
+                        </td>
+                    </tr>`;
                 }
             });
 
             if(uBody && pendingCount === 0) {
                 uBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b;">सध्या कोणतीही उधारी येणे बाकी नाही.</td></tr>`;
+            }
+            if(hBody && allFundTxns.length === 0) {
+                hBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b;">कोणताही फंड व्यवहार नाही.</td></tr>`;
+            }
+
+            // बिझनेस मॉनिटरिंगमध्ये तारखेनुसार उधारी दाखवा
+            let dailyUdhariArr = Object.keys(dailyUdhariMap).map(k => ({ dateStr: k, ...dailyUdhariMap[k] }));
+            dailyUdhariArr.sort((a,b) => b.dateObj - a.dateObj);
+            let monUBody = document.getElementById('monDailyUdhariBody');
+            if(monUBody) {
+                monUBody.innerHTML = "";
+                dailyUdhariArr.forEach(d => {
+                    monUBody.innerHTML += `<tr><td><b>${d.dateStr}</b></td><td style="text-align:right; color:#b45309; font-weight:bold; font-size:14px;">₹ ${d.amount}</td></tr>`;
+                });
+                if(dailyUdhariArr.length === 0) monUBody.innerHTML = "<tr><td colspan='2' style='text-align:center;'>कोणतीही नोंद नाही</td></tr>";
             }
 
             // ४. कार्ड्सवर आकडे दाखवा
